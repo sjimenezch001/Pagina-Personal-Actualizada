@@ -297,10 +297,14 @@ export const PROJECTS: Record<Language, Project[]> = {
   pt: [
     {
       id: 'plantops-ai',
-      title: 'PlantOps AI — Indústria 4.0, OEE & ML Preditivo',
-      subtitle: 'Telemetria de plásticos • SQL OEE + HistGradientBoosting (out-of-time)',
+      title: 'PlantOps AI — OEE Industrial & Manutenção Preditiva',
+      subtitle: 'Manufatura de plásticos • Controle de OEE, refugo e alerta antecipado de falhas',
       description:
-        'Sistema completo de análise industrial com motor SQL de OEE/Refugo/Pareto e modelo preditivo de falhas e desperdício sobre 6.480 lotes em 6 máquinas, com demo interativa ao vivo.',
+        'Sistema de analítica industrial e manutenção preditiva criado para reduzir paradas inesperadas e desperdício de resina em linhas de injeção, extrusão e sopro. Combina cálculo de OEE e Pareto de paradas em SQL com Machine Learning para antecipar falhas por máquina — testável na demo interativa.',
+      dataScope:
+        '6.480 lotes produtivos (6 máquinas, 3 turnos, 180 dias) • SQL, Python, Scikit-Learn & Jupyter',
+      keyResult:
+        'Antecipa lotes críticos (ROC-AUC 0,928) ligados a vibração e desvio térmico — economia estimada em US$ 107,5 mil/ano.',
       problem:
         'Em plantas de injeção e extrusão de plásticos, paradas não programadas e picos de refugo consomem dezenas de milhares de dólares em resina e horas-máquina antes de aparecerem no fechamento mensal.',
       approach:
@@ -309,8 +313,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'HistGradientBoosting atingiu ROC-AUC de 0,928 e PR-AUC de 0,864 (Precisão 81,2%, Recall 74,1%), identificando Vibração RMS (42,9%) e Desvio Térmico (25,0%) como principais causas raiz — com economia preventiva estimada em US$ 107.515/ano.',
       metricBadge: 'ROC-AUC 0,928 • Demo ao Vivo',
       year: '2026',
-      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Manutenção Preditiva', 'Indústria 4.0'],
+      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Manutenção Preditiva', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/plantops-ai',
+      notebookLink: 'https://github.com/sjimenezch001/plantops-ai/blob/main/notebooks/plantops_analysis.ipynb',
       icon: Factory,
       category: 'Machine Learning',
       featured: true,
@@ -319,10 +324,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'retailpulse-ai',
-      title: 'RetailPulse AI — Inteligência de Vendas & Demanda',
-      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (base M5)',
+      title: 'RetailPulse AI — Inteligência de Vendas & Previsão de Demanda',
+      subtitle: 'Varejo multi-loja • Arquitetura de dados, Power BI, previsão LightGBM e AWS',
       description:
-        'Plataforma ponta a ponta (Bronze/Silver/Gold) com 3 relatórios Power BI, backtest congelado de LightGBM (74,83% WMAPE vs 79,48% baseline), assistente auditável e prova em AWS Glue/Athena.',
+        'Plataforma completa de BI e previsão de demanda para varejo de alto volume, desenhada para manter vendas, estoque e projeções reconciliados sem planilhas divergentes. Reúne 3 dashboards executivos em Power BI, backtest de demanda e um assistente analítico auditável com bloqueio contra respostas sem base.',
+      dataScope:
+        '4,53M de unidades de varejo (piloto M5) • DuckDB/SQL, Python, LightGBM, Power BI, FastAPI & AWS',
+      keyResult:
+        'LightGBM reduziu o erro de previsão (WMAPE) em -4,66 pp frente à média móvel, validado por 440 testes e AWS Glue/Athena.',
       problem:
         'Em operações de varejo com centenas de SKUs, indicadores divergentes entre planilhas, relatórios BI e previsões de demanda reduzem a confiança comercial e escondem trade-offs de erro.',
       approach:
@@ -341,10 +350,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'churnguard-analytics',
-      title: 'ChurnGuard Analytics — Retenção & ROI',
-      subtitle: 'HistGradientBoosting calibrado + simulador de limiar por ROI (IBM Telco)',
+      title: 'ChurnGuard Analytics — Previsão de Churn & ROI de Retenção',
+      subtitle: 'Assinaturas & telecom • Probabilidade de cancelamento ligada ao retorno financeiro',
       description:
-        'Pipeline calibrado de previsão de churn em 7.032 clientes (PR-AUC 0,657, Brier 0,1365) com otimização de limiar por valor esperado — gerando +US$ 69.615 (+84,7% ROI) no holdout.',
+        'Projeto de retenção de clientes que vai além de prever quem pode cancelar: calcula o ponto de corte exato que maximiza o lucro líquido da campanha. Na demo interativa, é possível mover o limiar de risco e ver o impacto imediato em custo, cobertura e receita protegida.',
+      dataScope:
+        '7.032 contas IBM Telco • Python, Scikit-Learn (modelos calibrados), simulação de ROI & Jupyter',
+      keyResult:
+        'Limiar otimizado em 0,35 eleva o recall para 71,5% e projeta +US$ 69.615 (+84,7% ROI) em 6 meses.',
       problem:
         'Otimizar modelos de churn apenas por acurácia ou limiar padrão 0,50 desperdiça verba comercial ou deixa clientes de alto valor cancelarem sem intervenção.',
       approach:
@@ -353,18 +366,23 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Calibrar o limiar para 0,35 eleva o recall de 51,4% para 71,5% com 56,9% de precisão, projetando +US$ 69.615 de retorno líquido em 6 meses (Tenure 32,5% e Contrato 32,2% como principais drivers).',
       metricBadge: 'PR-AUC 0,657 • +84,7% ROI',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Calibração', 'ROI / Revenue Ops', 'Churn ML'],
+      tags: ['Python', 'Scikit-Learn', 'Calibração', 'ROI / Revenue Ops', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/churnguard-analytics/notebooks/churnguard_analysis.ipynb',
       icon: Users,
       category: 'Machine Learning',
       hasDemo: true,
     },
     {
       id: 'clinical-risk-ml',
-      title: 'ClinicalRisk ML — Triagem Cardíaca & Auditoria',
-      subtitle: 'Validação cruzada 5×5 + calibração + auditoria por subgrupos (n=303)',
+      title: 'ClinicalRisk ML — Triagem Cardíaca Calibrada & Auditoria',
+      subtitle: 'Saúde preventiva • Validação rigorosa em amostra pequena e equidade por grupo',
       description:
-        'Modelagem clínica rigorosa em coorte reduzida comparando Regressão Logística L2 (ROC-AUC 0,919 ± 0,034, Brier 0,1112) vs árvores, com 3 modos clínicos e auditoria por sexo e idade.',
+        'Estudo de apoio à triagem cardíaca preventiva focado em confiabilidade estatística: demonstra por que modelos lineares bem calibrados podem superar árvores complexas em amostras reduzidas. Na demo, alterne entre 3 modos clínicos e audite o desempenho por sexo e idade.',
+      dataScope:
+        '303 pacientes (Cleveland Heart Disease) • Python, Scikit-Learn, validação cruzada 5×5 & Jupyter',
+      keyResult:
+        'Regressão Logística L2 liderou com ROC-AUC 0,919; modo Triagem (0,25) atingiu 95,8% de sensibilidade.',
       problem:
         'Em triagem médica preventiva, falsos negativos têm custo crítico e divisões únicas em amostras pequenas (n=303) geram métricas instáveis e modelos mal calibrados.',
       approach:
@@ -373,8 +391,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Regressão Logística L2 superou ensembles mais complexos em calibração e AUC; no modo Triagem (0,25) atingiu 95,8% de sensibilidade (reduzindo falsos negativos de 49 para 7).',
       metricBadge: 'ROC-AUC 0,919 • 95,8% Sens.',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Calibração Clínica', 'Fairness Audit', 'Saúde'],
+      tags: ['Python', 'Scikit-Learn', 'Calibração Clínica', 'Fairness Audit', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/clinical-risk-ml/notebooks/clinical_risk_analysis.ipynb',
       icon: Activity,
       category: 'Machine Learning',
       hasDemo: true,
@@ -383,10 +402,14 @@ export const PROJECTS: Record<Language, Project[]> = {
   en: [
     {
       id: 'plantops-ai',
-      title: 'PlantOps AI — Industry 4.0 OEE & Predictive ML',
-      subtitle: 'Plastics plant telemetry • SQL OEE + HistGradientBoosting (out-of-time)',
+      title: 'PlantOps AI — Industrial OEE & Predictive Maintenance',
+      subtitle: 'Plastics manufacturing • Live OEE, scrap tracking & early failure alerts',
       description:
-        'End-to-end manufacturing analytics platform combining reproducible SQL OEE/Scrap/Pareto KPIs with chronological failure & scrap prediction across 6,480 batches and 6 machines—plus a live interactive demo.',
+        'An Industry 4.0 analytics and predictive maintenance system built to catch mechanical breakdowns and resin scrap spikes before they stop production lines. Combines SQL OEE and downtime Pareto reporting with leak-free chronological Machine Learning—ready to test in the live demo.',
+      dataScope:
+        '6,480 production batches (6 machines, 3 shifts, 180 days) • SQL, Python, Scikit-Learn & Jupyter',
+      keyResult:
+        'Flags high-risk batches (0.928 ROC-AUC) driven by RMS vibration & thermal drift — est. US$107.5K/yr savings.',
       problem:
         'In plastic injection and extrusion plants, unplanned breakdowns and scrap spikes burn tens of thousands of dollars in resin and machine hours long before monthly reports surface them.',
       approach:
@@ -395,8 +418,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'HistGradientBoosting achieved 0.928 ROC-AUC and 0.864 PR-AUC (81.2% Precision, 74.1% Recall), pinpointing RMS Vibration (42.9%) and Thermal Deviation (25.0%) as top root causes—with conservative preventive savings estimated at US$107,515/yr.',
       metricBadge: '0.928 ROC-AUC • Live Interactive Demo',
       year: '2026',
-      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Predictive Maintenance', 'Industry 4.0'],
+      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Predictive Maintenance', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/plantops-ai',
+      notebookLink: 'https://github.com/sjimenezch001/plantops-ai/blob/main/notebooks/plantops_analysis.ipynb',
       icon: Factory,
       category: 'Machine Learning',
       featured: true,
@@ -405,10 +429,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'retailpulse-ai',
-      title: 'RetailPulse AI — Sales & Demand Intelligence',
-      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (M5 pilot)',
+      title: 'RetailPulse AI — Retail Sales BI & Demand Forecasting',
+      subtitle: 'Multi-store retail • Medallion data pipeline, Power BI, LightGBM & AWS cloud',
       description:
-        'End-to-end Medallion analytics platform featuring 3 Power BI reports, frozen LightGBM backtests (74.83% vs 79.48% WMAPE), a bounded AI assistant (36/36 evals), and live AWS Glue/Athena validation.',
+        'An end-to-end retail intelligence platform built to keep sales KPIs, Power BI dashboards, and demand forecasts reconciled under one governed data pipeline. Includes 3 executive Power BI reports, a frozen demand backtest, and a guarded AI assistant that refuses unsupported questions.',
+      dataScope:
+        '4.53M retail units (M5 pilot) • DuckDB/SQL, Python, LightGBM, Power BI, FastAPI & AWS Glue/Athena',
+      keyResult:
+        'LightGBM cut forecast error (WMAPE) by -4.66 pp vs rolling mean across all segments, backed by 440 tests & AWS.',
       problem:
         'High-SKU retail teams often struggle with mismatched spreadsheet metrics, unverified forecasts, and opaque AI answers lacking provenance or honest error trade-offs.',
       approach:
@@ -427,10 +455,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'churnguard-analytics',
-      title: 'ChurnGuard Analytics — Retention & ROI',
-      subtitle: 'Calibrated HistGradientBoosting + Expected-Value ROI Simulator (Telco)',
+      title: 'ChurnGuard Analytics — Customer Churn & Retention ROI',
+      subtitle: 'Subscription & telecom • Calibrated churn risk tied directly to retention economics',
       description:
-        'Probability-calibrated churn pipeline across 7,032 accounts (0.657 PR-AUC, 0.1365 Brier score) paired with holdout expected-value threshold optimization (+US$69,615 / +84.7% ROI).',
+        'A customer retention project that goes beyond predicting cancellations to find the exact decision threshold that maximizes net campaign profit. Use the interactive simulator to adjust the risk cutoff and inspect campaign cost, churn recall, and protected revenue in real time.',
+      dataScope:
+        '7,032 IBM Telco accounts • Python, Scikit-Learn (calibrated ML), expected-value ROI & Jupyter',
+      keyResult:
+        'Optimizing the cutoff to 0.35 lifts recall to 71.5% and yields +US$69,615 (+84.7% ROI) over 6 months.',
       problem:
         'Optimizing churn models purely for accuracy or a naive 0.50 cutoff either wastes outreach budget or misses high-MRR accounts before cancellation.',
       approach:
@@ -439,18 +471,23 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Shifting the operating threshold to 0.35 lifts recall from 51.4% to 71.5% at 56.9% precision, yielding +US$69,615 net expected 6-month return (Tenure 32.5% & Contract 32.2% top drivers).',
       metricBadge: '0.657 PR-AUC • +84.7% ROI',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Calibration', 'ROI / Revenue Ops', 'Churn ML'],
+      tags: ['Python', 'Scikit-Learn', 'Calibration', 'ROI / Revenue Ops', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/churnguard-analytics/notebooks/churnguard_analysis.ipynb',
       icon: Users,
       category: 'Machine Learning',
       hasDemo: true,
     },
     {
       id: 'clinical-risk-ml',
-      title: 'ClinicalRisk ML — Cardiac Screening & Audit',
-      subtitle: '5×5 Repeated Stratified CV + Calibration + Subgroup Audit (n=303)',
+      title: 'ClinicalRisk ML — Calibrated Cardiac Screening & Audit',
+      subtitle: 'Preventive healthcare • Small-cohort validation, calibration & demographic fairness audit',
       description:
-        'Small-cohort clinical ML protocol benchmarking L2 Logistic Regression (0.919 ± 0.034 ROC-AUC, 0.1112 Brier) vs tree ensembles across 3 operating modes and sex/age subgroup audits.',
+        'A preventive cardiac risk study focused on statistical rigor—demonstrating why well-calibrated linear models can outperform complex ensembles on small clinical cohorts. Switch between 3 clinical decision modes in the live demo and inspect sex and age subgroup reliability.',
+      dataScope:
+        '303 patients (Cleveland Heart Disease) • Python, Scikit-Learn, 5×5 repeated CV & Jupyter',
+      keyResult:
+        'L2 Logistic Regression led with 0.919 ROC-AUC; Screening mode (0.25) reached 95.8% sensitivity (only 7 missed).',
       problem:
         'In preventive clinical triage, missed positive cases carry asymmetric risk and single splits on small cohorts (n=303) produce noisy estimates and poorly calibrated probabilities.',
       approach:
@@ -459,8 +496,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Regularized Logistic Regression outperformed tree ensembles in AUC and calibration; Screening mode (0.25) achieved 95.8% sensitivity, cutting missed positive cases from 49 down to 7.',
       metricBadge: '0.919 ROC-AUC • 95.8% Sens.',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Clinical Calibration', 'Fairness Audit', 'Healthcare'],
+      tags: ['Python', 'Scikit-Learn', 'Clinical Calibration', 'Fairness Audit', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/clinical-risk-ml/notebooks/clinical_risk_analysis.ipynb',
       icon: Activity,
       category: 'Machine Learning',
       hasDemo: true,
@@ -469,10 +507,14 @@ export const PROJECTS: Record<Language, Project[]> = {
   es: [
     {
       id: 'plantops-ai',
-      title: 'PlantOps AI — Industria 4.0, OEE y ML Predictivo',
-      subtitle: 'Telemetría plástica • SQL OEE + HistGradientBoosting (out-of-time)',
+      title: 'PlantOps AI — OEE Industrial y Mantenimiento Predictivo',
+      subtitle: 'Manufactura de plásticos • Monitoreo de OEE, refugo y alerta temprana de fallas',
       description:
-        'Plataforma completa de analítica industrial con motor SQL de OEE/Refugo/Pareto y predicción cronológica de fallas y desperdicio sobre 6.480 lotes en 6 máquinas, con demo interactiva en vivo.',
+        'Sistema de analítica industrial y mantenimiento predictivo diseñado para anticipar paradas no programadas y picos de desperdicio en líneas de inyección, extrusión y soplado. Combina cálculo de OEE y Pareto de paradas en SQL con Machine Learning cronológico — explorable en la demo interactiva.',
+      dataScope:
+        '6.480 lotes productivos (6 máquinas, 3 turnos, 180 días) • SQL, Python, Scikit-Learn y Jupyter',
+      keyResult:
+        'Anticipa lotes críticos (ROC-AUC 0,928) por vibración y desvío térmico — ahorro estimado de US$ 107,5 mil/año.',
       problem:
         'En plantas de inyección y extrusión plástica, las paradas no programadas y los picos de refugo consumen decenas de miles de dólares en resina y horas-máquina antes de aparecer en el cierre mensual.',
       approach:
@@ -481,8 +523,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'HistGradientBoosting alcanzó ROC-AUC de 0,928 y PR-AUC de 0,864 (Precisión 81,2%, Recall 74,1%), identificando Vibración RMS (42,9%) y Desviación Térmica (25,0%) como causas raíz principales — con ahorro preventivo estimado de US$ 107.515/año.',
       metricBadge: 'ROC-AUC 0,928 • Demo en Vivo',
       year: '2026',
-      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Mantenimiento Predictivo', 'Industria 4.0'],
+      tags: ['Python', 'SQL', 'Scikit-Learn', 'OEE / Lean', 'Mantenimiento Predictivo', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/plantops-ai',
+      notebookLink: 'https://github.com/sjimenezch001/plantops-ai/blob/main/notebooks/plantops_analysis.ipynb',
       icon: Factory,
       category: 'Machine Learning',
       featured: true,
@@ -491,10 +534,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'retailpulse-ai',
-      title: 'RetailPulse AI — Inteligencia de Ventas y Demanda',
-      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (piloto M5)',
+      title: 'RetailPulse AI — BI de Ventas y Pronóstico de Demanda',
+      subtitle: 'Retail multitienda • Pipeline de datos, Power BI, LightGBM y nube AWS',
       description:
-        'Plataforma analítica integral (Bronze/Silver/Gold) con 3 páginas Power BI, backtest congelado de LightGBM (74,83% vs 79,48% WMAPE), asistente con guardrails (36/36) y prueba real en AWS Glue/Athena.',
+        'Plataforma integral de Business Intelligence y pronóstico de demanda pensada para unificar ventas, tableros y proyecciones sin métricas contradictorias. Incluye 3 reportes ejecutivos en Power BI, evaluación histórica de demanda y un asistente analítico con guardrails contra alucinaciones.',
+      dataScope:
+        '4,53M de unidades retail (piloto M5) • DuckDB/SQL, Python, LightGBM, Power BI, FastAPI y AWS',
+      keyResult:
+        'LightGBM redujo el error de pronóstico (WMAPE) en -4,66 pp frente a la media móvil, respaldado por 440 pruebas y AWS.',
       problem:
         'En operaciones retail con cientos de SKUs, las métricas inconsistentes entre planillas, tableros BI y pronósticos opacos deterioran la confianza comercial y ocultan compromisos de error.',
       approach:
@@ -513,10 +560,14 @@ export const PROJECTS: Record<Language, Project[]> = {
     },
     {
       id: 'churnguard-analytics',
-      title: 'ChurnGuard Analytics — Retención y ROI',
-      subtitle: 'HistGradientBoosting calibrado + simulador de umbral por ROI (IBM Telco)',
+      title: 'ChurnGuard Analytics — Predicción de Fuga y ROI de Retención',
+      subtitle: 'Suscripciones y telecom • Riesgo de cancelación calibrado y conectado al retorno financiero',
       description:
-        'Pipeline calibrado de fuga en 7.032 clientes (PR-AUC 0,657, Brier 0,1365) con optimización económica del umbral — generando +US$ 69.615 (+84,7% ROI) en holdout.',
+        'Proyecto de retención de clientes que no solo predice quién cancelará, sino que calcula el punto de corte exacto que maximiza la ganancia neta de la campaña. En la demo interactiva puedes ajustar el umbral de riesgo y ver en vivo el costo, la cobertura y el ROI.',
+      dataScope:
+        '7.032 cuentas IBM Telco • Python, Scikit-Learn (ML calibrado), simulación de ROI y Jupyter',
+      keyResult:
+        'Ajustar el umbral a 0,35 eleva el recall a 71,5% y proyecta +US$ 69.615 (+84,7% ROI) en 6 meses.',
       problem:
         'Optimizar modelos de churn solo por exactitud o con umbral fijo 0,50 desperdicia presupuesto comercial o deja ir clientes de alto ingreso mensual sin intervención.',
       approach:
@@ -525,18 +576,23 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Ajustar el umbral operativo a 0,35 eleva el recall de 51,4% a 71,5% con 56,9% de precisión, proyectando +US$ 69.615 de retorno neto a 6 meses (Antigüedad 32,5% y Contrato 32,2%).',
       metricBadge: 'PR-AUC 0,657 • +84,7% ROI',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Calibración', 'ROI / Revenue Ops', 'Churn ML'],
+      tags: ['Python', 'Scikit-Learn', 'Calibración', 'ROI / Revenue Ops', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/churnguard-analytics/notebooks/churnguard_analysis.ipynb',
       icon: Users,
       category: 'Machine Learning',
       hasDemo: true,
     },
     {
       id: 'clinical-risk-ml',
-      title: 'ClinicalRisk ML — Tamizaje Cardíaco y Auditoría',
-      subtitle: 'Validación cruzada 5×5 + calibración + auditoría por subgrupos (n=303)',
+      title: 'ClinicalRisk ML — Tamizaje Cardíaco Calibrado y Auditoría',
+      subtitle: 'Salud preventiva • Validación rigurosa en muestra pequeña y auditoría demográfica',
       description:
-        'Modelado clínico riguroso en cohorte pequeña comparando Regresión Logística L2 (ROC-AUC 0,919 ± 0,034, Brier 0,1112) frente a árboles, con 3 modos clínicos y auditoría demográfica.',
+        'Estudio de apoyo al tamizaje cardíaco preventivo centrado en rigor estadístico: demuestra por qué modelos lineales calibrados pueden superar a árboles complejos en cohortes clínicas pequeñas. En la demo puedes alternar 3 modos clínicos y revisar el desempeño por sexo y edad.',
+      dataScope:
+        '303 pacientes (Cleveland Heart Disease) • Python, Scikit-Learn, validación cruzada 5×5 y Jupyter',
+      keyResult:
+        'Regresión Logística L2 lideró con ROC-AUC 0,919; modo Tamizaje (0,25) alcanzó 95,8% de sensibilidad.',
       problem:
         'En tamizaje médico preventivo, los falsos negativos tienen alto riesgo y las divisiones simples en muestras pequeñas (n=303) producen estimaciones ruidosas y mal calibradas.',
       approach:
@@ -545,8 +601,9 @@ export const PROJECTS: Record<Language, Project[]> = {
         'Regresión Logística L2 superó a ensembles complejos en AUC y calibración; en modo Tamizaje (0,25) alcanzó 95,8% de sensibilidad reduciendo casos omitidos de 49 a 7.',
       metricBadge: 'ROC-AUC 0,919 • 95,8% Sens.',
       year: '2026',
-      tags: ['Python', 'Scikit-Learn', 'Calibración Clínica', 'Fairness Audit', 'Salud'],
+      tags: ['Python', 'Scikit-Learn', 'Calibración Clínica', 'Fairness Audit', 'Jupyter'],
       link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      notebookLink: 'https://github.com/sjimenezch001/Portfolio/blob/master/clinical-risk-ml/notebooks/clinical_risk_analysis.ipynb',
       icon: Activity,
       category: 'Machine Learning',
       hasDemo: true,
@@ -595,7 +652,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     work: {
       eyebrow: 'Portfólio',
       title: 'Projetos Selecionados',
-      subtitle: 'Casos reais de Business Intelligence, análise estatística e Machine Learning com foco em impacto mensurável.',
+      subtitle:
+        'Quatro projetos completos com dados reais, código reproduzível no GitHub e demonstrações interativas que você pode explorar diretamente aqui.',
       featuredBadge: 'Destaque 2026',
       filterAll: 'Todos',
       filterBI: 'BI & Analytics',
@@ -603,11 +661,14 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       btnCaseStudy: 'Ver caso de estudo',
       btnLiveDemo: 'Abrir Demo Interativa',
       btnGitHub: 'Código no GitHub',
+      cardDataLabel: 'Dados & Stack',
+      cardResultLabel: 'Resultado',
       moreOnGitHub: 'Ver todos os repositórios no GitHub',
       modalProblem: 'Contexto & Problema',
       modalApproach: 'Abordagem Técnica',
       modalImpact: 'Resultado & Entregável',
       modalOpenRepo: 'Abrir repositório no GitHub',
+      modalOpenNotebook: 'Ver Notebook',
       modalClose: 'Fechar',
     },
     education: {
@@ -694,7 +755,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     work: {
       eyebrow: 'Portfolio',
       title: 'Selected Projects',
-      subtitle: 'Practical Business Intelligence, statistical analysis, and Machine Learning case studies focused on real outcomes.',
+      subtitle:
+        'Four end-to-end projects backed by real datasets, reproducible GitHub code & notebooks, and live interactive demos you can test right here.',
       featuredBadge: 'Featured 2026',
       filterAll: 'All',
       filterBI: 'BI & Analytics',
@@ -702,11 +764,14 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       btnCaseStudy: 'Read case study',
       btnLiveDemo: 'Launch Live Demo',
       btnGitHub: 'View on GitHub',
+      cardDataLabel: 'Data & Stack',
+      cardResultLabel: 'Key Result',
       moreOnGitHub: 'Explore all repositories on GitHub',
       modalProblem: 'Context & Problem',
       modalApproach: 'Technical Approach',
       modalImpact: 'Outcome & Deliverable',
       modalOpenRepo: 'Open GitHub Repository',
+      modalOpenNotebook: 'View Notebook',
       modalClose: 'Close',
     },
     education: {
@@ -793,7 +858,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     work: {
       eyebrow: 'Portafolio',
       title: 'Proyectos Destacados',
-      subtitle: 'Casos aplicados de Business Intelligence, estadística y Machine Learning orientados a decisiones reales.',
+      subtitle:
+        'Cuatro proyectos completos con datos reales, código y notebooks reproducibles en GitHub, y demostraciones interactivas listas para explorar aquí mismo.',
       featuredBadge: 'Destacado 2026',
       filterAll: 'Todos',
       filterBI: 'BI & Analytics',
@@ -801,11 +867,14 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       btnCaseStudy: 'Ver caso de estudio',
       btnLiveDemo: 'Abrir Demo Interactiva',
       btnGitHub: 'Ver en GitHub',
+      cardDataLabel: 'Datos y Stack',
+      cardResultLabel: 'Resultado',
       moreOnGitHub: 'Ver todos los repositorios en GitHub',
       modalProblem: 'Contexto y Problema',
       modalApproach: 'Enfoque Técnico',
       modalImpact: 'Resultado y Entregable',
       modalOpenRepo: 'Abrir repositorio en GitHub',
+      modalOpenNotebook: 'Ver Notebook',
       modalClose: 'Cerrar',
     },
     education: {

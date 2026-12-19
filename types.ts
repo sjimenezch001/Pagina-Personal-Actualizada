@@ -7,6 +7,8 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  dataScope: string;
+  keyResult: string;
   problem: string;
   approach: string;
   impact: string;
@@ -14,6 +16,7 @@ export interface Project {
   year: string;
   tags: string[];
   link: string;
+  notebookLink?: string;
   icon: LucideIcon;
   category: 'BI & Analytics' | 'Machine Learning';
   featured?: boolean;
@@ -93,11 +96,14 @@ export interface Translation {
     btnCaseStudy: string;
     btnLiveDemo: string;
     btnGitHub: string;
+    cardDataLabel: string;
+    cardResultLabel: string;
     moreOnGitHub: string;
     modalProblem: string;
     modalApproach: string;
     modalImpact: string;
     modalOpenRepo: string;
+    modalOpenNotebook: string;
     modalClose: string;
   };
   education: {

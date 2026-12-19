@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, ArrowUpRight, Target, Cpu, CheckCircle2, Play } from 'lucide-react';
+import { X, ArrowUpRight, Target, Cpu, CheckCircle2, Play, FileCode2 } from 'lucide-react';
 import { Project } from '../types';
 import { useLanguage } from './LanguageContext';
 
@@ -135,7 +135,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-end gap-3 pt-5 border-t border-line">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-end gap-3 pt-5 border-t border-line">
             <button
               type="button"
               onClick={onClose}
@@ -151,18 +151,30 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
                   onClose();
                   onOpenDemo();
                 }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 {t.work.btnLiveDemo}
               </button>
             )}
 
+            {project.notebookLink && (
+              <a
+                href={project.notebookLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ink border border-ice/40 text-ice font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:border-bone hover:text-bone transition-colors"
+              >
+                <FileCode2 className="w-3.5 h-3.5" />
+                {t.work.modalOpenNotebook}
+              </a>
+            )}
+
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-bone text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-signal transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-bone text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-signal transition-colors"
             >
               {t.work.modalOpenRepo}
               <ArrowUpRight className="w-3.5 h-3.5" />

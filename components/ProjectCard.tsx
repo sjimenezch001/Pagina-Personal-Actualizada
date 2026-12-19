@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, BookOpen, Play } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Database, Play, TrendingUp } from 'lucide-react';
 import { Project } from '../types';
 import { useLanguage } from './LanguageContext';
 
@@ -61,9 +61,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
             {project.title}
           </h3>
           <p className="text-xs sm:text-sm font-medium text-ice mb-3">{project.subtitle}</p>
-          <p className="text-sm text-bone/70 leading-[1.68] mb-5 flex-grow">
+          <p className="text-sm text-bone/75 leading-[1.68] mb-5">
             {project.description}
           </p>
+
+          <div className="space-y-2.5 p-4 rounded-[0.75rem] bg-ink/90 border border-line mb-5 flex-grow">
+            <div className="flex items-start gap-2.5">
+              <Database className="w-3.5 h-3.5 text-ice shrink-0 mt-0.5" />
+              <div className="text-xs leading-relaxed">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ice mr-1.5">
+                  {t.work.cardDataLabel}:
+                </span>
+                <span className="text-bone-dim">{project.dataScope}</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5 pt-2 border-t border-line/70">
+              <TrendingUp className="w-3.5 h-3.5 text-signal shrink-0 mt-0.5" />
+              <div className="text-xs leading-relaxed">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal mr-1.5">
+                  {t.work.cardResultLabel}:
+                </span>
+                <span className="text-bone/90">{project.keyResult}</span>
+              </div>
+            </div>
+          </div>
 
           <div className="flex flex-wrap gap-1.5 mb-6">
             {project.tags.map((tag) => (
@@ -162,9 +183,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
         {project.title}
       </h3>
       <p className="text-xs font-medium text-ice/90 mb-3">{project.subtitle}</p>
-      <p className="text-sm text-bone/70 mb-6 leading-[1.65] flex-grow">
+      <p className="text-sm text-bone/75 mb-4 leading-[1.65]">
         {project.description}
       </p>
+
+      <div className="space-y-2 p-3.5 rounded-[0.75rem] bg-ink/90 border border-line mb-5 flex-grow">
+        <div className="flex items-start gap-2">
+          <Database className="w-3.5 h-3.5 text-ice shrink-0 mt-0.5" />
+          <div className="text-xs leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ice mr-1.5">
+              {t.work.cardDataLabel}:
+            </span>
+            <span className="text-bone-dim">{project.dataScope}</span>
+          </div>
+        </div>
+        <div className="flex items-start gap-2 pt-2 border-t border-line/70">
+          <TrendingUp className="w-3.5 h-3.5 text-signal shrink-0 mt-0.5" />
+          <div className="text-xs leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal mr-1.5">
+              {t.work.cardResultLabel}:
+            </span>
+            <span className="text-bone/90">{project.keyResult}</span>
+          </div>
+        </div>
+      </div>
 
       <div className="flex flex-wrap gap-1.5 mb-5">
         {project.tags.map((tag) => (
