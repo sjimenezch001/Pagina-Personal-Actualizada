@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Language, Translation } from '../types';
 import { TRANSLATIONS } from '../constants';
 
@@ -6,27 +6,45 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: Translation;
-  toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function getInitialLanguage(): Language {
+  if (typeof window === 'undefined') return 'pt';
+  const saved = window.localStorage.getItem('saj_portfolio_lang');
+  if (saved === 'pt' || saved === 'en' || saved === 'es') return saved;
+
+  const browserLang = (window.navigator.language || '').toLowerCase();
+  if (browserLang.startsWith('pt')) return 'pt';
+  if (browserLang.startsWith('es')) return 'es';
+  if (browserLang.startsWith('en')) return 'en';
+  return 'pt';
+}
+
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('es');
+  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
 
-  const toggleLanguage = () => {
-    setLanguage(prev => prev === 'en' ? 'es' : 'en');
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('saj_portfolio_lang', lang);
+    }
   };
 
-  const value = {
-    language,
-    setLanguage,
-    t: TRANSLATIONS[language],
-    toggleLanguage
-  };
+  useEffect(() => {
+    const htmlLang = language === 'pt' ? 'pt-BR' : language === 'es' ? 'es' : 'en';
+    document.documentElement.lang = htmlLang;
+  }, [language]);
 
   return (
-    <LanguageContext.Provider value={value}>
+    <LanguageContext.Provider
+      value={{
+        language,
+        setLanguage,
+        t: TRANSLATIONS[language],
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );

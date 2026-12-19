@@ -1,26 +1,45 @@
 import { LucideIcon } from 'lucide-react';
 
-export type Language = 'en' | 'es';
+export type Language = 'pt' | 'en' | 'es';
 
 export interface Project {
+  id: string;
   title: string;
+  subtitle: string;
   description: string;
+  problem: string;
+  approach: string;
+  impact: string;
+  metricBadge: string;
+  year: string;
   tags: string[];
   link: string;
   icon: LucideIcon;
-  category: 'Data Science' | 'Data Analysis';
+  category: 'BI & Analytics' | 'Machine Learning';
+  featured?: boolean;
+  coverImage?: string;
+  hasDemo?: boolean;
 }
 
-export interface Skill {
-  name: string;
+export interface SkillPillar {
+  title: string;
+  subtitle: string;
   icon: LucideIcon;
+  items: string[];
 }
 
 export interface ExperienceItem {
   company: string;
+  location: string;
   role: string;
   period: string;
-  description: string;
+  highlight: string;
+  bullets: string[];
+}
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
 }
 
 export interface SocialLink {
@@ -30,52 +49,97 @@ export interface SocialLink {
 }
 
 export interface Translation {
+  metaTitle: string;
   nav: {
     work: string;
     experience: string;
+    education: string;
     about: string;
     contact: string;
   };
   hero: {
     status: string;
-    greeting: string;
+    locationBadge: string;
     titleStart: string;
     titleAccent: string;
     titleEnd: string;
     description: string;
     btnProject: string;
-    btnCv: string;
-    stat1: string;
-    stat1Label: string;
-    stat2: string;
-    stat2Label: string;
-    stat3: string;
-    stat3Label: string;
+    btnContact: string;
+    stats: {
+      value: string;
+      label: string;
+      sub: string;
+    }[];
   };
   skills: {
+    eyebrow: string;
     title: string;
+    subtitle: string;
   };
   experience: {
+    eyebrow: string;
     title: string;
+    subtitle: string;
   };
   work: {
+    eyebrow: string;
     title: string;
-    badgeDS: string;
-    badgeDA: string;
+    subtitle: string;
+    featuredBadge: string;
+    filterAll: string;
+    filterBI: string;
+    filterML: string;
+    btnCaseStudy: string;
+    btnLiveDemo: string;
+    btnGitHub: string;
+    moreOnGitHub: string;
+    modalProblem: string;
+    modalApproach: string;
+    modalImpact: string;
+    modalOpenRepo: string;
+    modalClose: string;
+  };
+  education: {
+    eyebrow: string;
+    title: string;
+    degreeTitle: string;
+    degreeMeta: string;
+    certTitle: string;
+    langTitle: string;
+    languages: {
+      name: string;
+      level: string;
+    }[];
   };
   about: {
+    eyebrow: string;
     title: string;
     p1: string;
     p2Start: string;
     p2Bold: string;
     p2End: string;
+    pillarCardTitle: string;
+    pillarLeftTitle: string;
+    pillarLeftItems: string[];
+    pillarRightTitle: string;
+    pillarRightItems: string[];
+    pillarResultLabel: string;
+    pillarResultText: string;
   };
   contactSection: {
+    eyebrow: string;
     title: string;
     text: string;
-    btn: string;
+    availabilityBadge: string;
+    btnLinkedIn: string;
+    btnEmail: string;
+    btnCopyEmail: string;
+    copiedLabel: string;
+    cvNote: string;
   };
   footer: {
     rights: string;
+    location: string;
   };
 }
