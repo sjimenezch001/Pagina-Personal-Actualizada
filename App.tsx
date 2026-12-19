@@ -16,6 +16,8 @@ import ProjectCard from './components/ProjectCard';
 import ProjectModal from './components/ProjectModal';
 import PlantOpsDemoModal from './components/PlantOpsDemoModal';
 import RetailPulseDemoModal from './components/RetailPulseDemoModal';
+import ChurnGuardDemoModal from './components/ChurnGuardDemoModal';
+import ClinicalRiskDemoModal from './components/ClinicalRiskDemoModal';
 import SectionFade from './components/SectionFade';
 import Experience from './components/Experience';
 import EducationSection from './components/EducationSection';
@@ -193,7 +195,11 @@ function MainContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {gridProjects.map((project, index) => (
               <SectionFade key={project.id} delay={index * 80}>
-                <ProjectCard project={project} onSelect={setSelectedProject} />
+                <ProjectCard
+                  project={project}
+                  onSelect={setSelectedProject}
+                  onOpenDemo={project.hasDemo ? () => setActiveDemoId(project.id) : undefined}
+                />
               </SectionFade>
             ))}
           </div>
@@ -417,6 +423,14 @@ function MainContent() {
       />
       <RetailPulseDemoModal
         isOpen={activeDemoId === 'retailpulse-ai'}
+        onClose={() => setActiveDemoId(null)}
+      />
+      <ChurnGuardDemoModal
+        isOpen={activeDemoId === 'churnguard-analytics'}
+        onClose={() => setActiveDemoId(null)}
+      />
+      <ClinicalRiskDemoModal
+        isOpen={activeDemoId === 'clinical-risk-ml'}
         onClose={() => setActiveDemoId(null)}
       />
     </div>

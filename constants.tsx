@@ -2,8 +2,6 @@ import {
   Database,
   Factory,
   BarChart3,
-  Workflow,
-  Globe,
   Activity,
   Users,
   Linkedin,
@@ -342,80 +340,44 @@ export const PROJECTS: Record<Language, Project[]> = {
       hasDemo: true,
     },
     {
-      id: 'health-diagnostics',
-      title: 'Diagnóstico Preditivo em Saúde',
-      subtitle: 'Classificação orientada à sensibilidade clínica',
+      id: 'churnguard-analytics',
+      title: 'ChurnGuard Analytics — Retenção & ROI',
+      subtitle: 'HistGradientBoosting calibrado + simulador de limiar por ROI (IBM Telco)',
       description:
-        'Modelo preditivo em Regressão Logística focado em minimizar falsos negativos no rastreamento de risco cardíaco, com análise estatística e avaliação rigorosa.',
+        'Pipeline calibrado de previsão de churn em 7.032 clientes (PR-AUC 0,657, Brier 0,1365) com otimização de limiar por valor esperado — gerando +US$ 69.615 (+84,7% ROI) no holdout.',
       problem:
-        'Em triagem clínica preventiva, falsos negativos têm alto custo humano e operacional; modelos otimizados apenas para acurácia global deixam casos críticos sem detecção.',
+        'Otimizar modelos de churn apenas por acurácia ou limiar padrão 0,50 desperdiça verba comercial ou deixa clientes de alto valor cancelarem sem intervenção.',
       approach:
-        'Análise exploratória bioestatística, tratamento de variáveis clínicas e modelagem com Regressão Logística priorizando recall/sensibilidade e matriz de confusão balanceada.',
+        'Benchmark sem data leakage (Logistic Regression, Random Forest e HistGradientBoosting calibrados com CalibratedClassifierCV), Permutation Importance e curva econômica de 16 limiares usando MonthlyCharges reais.',
       impact:
-        'Framework transparente e interpretável para apoio à triagem médica, conectando estatística clássica com requisitos reais do setor de saúde.',
-      metricBadge: 'Foco em Recall / Sensibilidade',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Regressão Logística', 'Saúde', 'Estatística'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Heart%20Disease%20Detection%20-%20Logistic%20Regresion/Logistic%20Regression%20-%20Heart%20Disease%20Detection.ipynb',
-      icon: Activity,
-      category: 'Machine Learning',
-    },
-    {
-      id: 'churn-prediction',
-      title: 'Motor de Previsão de Churn (Retenção)',
-      subtitle: 'Identificação antecipada de clientes em risco',
-      description:
-        'Análise preditiva de cancelamento de clientes (Telco) com modelos baseados em árvores para identificar fatores de saída e oportunidades de retenção de receita.',
-      problem:
-        'Reter clientes existentes é significativamente mais barato do que adquirir novos, mas equipes comerciais precisam saber quem tem risco real de cancelar e por quê.',
-      approach:
-        'EDA detalhada de contratos, faturamento e permanência combinada com algoritmos de árvores de decisão e métodos supervisionados comparados por métricas de classificação.',
-      impact:
-        'Segmentação acionável dos principais direcionadores de churn (tipo de contrato, tempo de casa e faixa de cobrança) para orientar campanhas de retenção.',
-      metricBadge: 'Revenue Ops & Retenção',
-      year: '2024',
-      tags: ['Python', 'Decision Trees', 'Machine Learning', 'Revenue Ops', 'EDA'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Telco%20Customer%20Churn%20Analysis%20-%20Supervised%20Learnings%20Aproaches/Supervised%20Learning%20-%20Tree%20Methods%20-%20TELCO%20Churn%20Analysis.ipynb',
+        'Calibrar o limiar para 0,35 eleva o recall de 51,4% para 71,5% com 56,9% de precisão, projetando +US$ 69.615 de retorno líquido em 6 meses (Tenure 32,5% e Contrato 32,2% como principais drivers).',
+      metricBadge: 'PR-AUC 0,657 • +84,7% ROI',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Calibração', 'ROI / Revenue Ops', 'Churn ML'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
       icon: Users,
       category: 'Machine Learning',
+      hasDemo: true,
     },
     {
-      id: 'ml-pipeline',
-      title: 'Arquitetura de Pipeline ML Ponta a Ponta',
-      subtitle: 'Pré-processamento, comparação de modelos e ensembling',
+      id: 'clinical-risk-ml',
+      title: 'ClinicalRisk ML — Triagem Cardíaca & Auditoria',
+      subtitle: 'Validação cruzada 5×5 + calibração + auditoria por subgrupos (n=303)',
       description:
-        'Estrutura modular para pré-processamento, seleção de modelos supervisionados/não supervisionados, ensembling e avaliação padronizada em Scikit-Learn.',
+        'Modelagem clínica rigorosa em coorte reduzida comparando Regressão Logística L2 (ROC-AUC 0,919 ± 0,034, Brier 0,1112) vs árvores, com 3 modos clínicos e auditoria por sexo e idade.',
       problem:
-        'Fluxos ad-hoc de modelagem sofrem com vazamento de dados (data leakage), baixa reprodutibilidade e dificuldade de comparar múltiplos algoritmos sob o mesmo critério.',
+        'Em triagem médica preventiva, falsos negativos têm custo crítico e divisões únicas em amostras pequenas (n=303) geram métricas instáveis e modelos mal calibrados.',
       approach:
-        'Encadeamento estruturado via pipelines em Python cobrindo limpeza, transformação, validação cruzada, comparação sistemática de algoritmos e técnicas de ensembling.',
+        'Validação cruzada estratificada repetida 5×5 (25 folds), calibração de probabilidades, comparação de 3 perfis operacionais (Triagem 0,25 / Equilibrado 0,50 / Confirmação 0,72) e auditoria de equidade por sexo e faixa etária.',
       impact:
-        'Base reutilizável para acelerar experimentação controlada e padronizar a seleção de modelos antes da entrada em produção.',
-      metricBadge: 'Pipeline Reproduzível',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Pipelines', 'Ensembling', 'Validação'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/ML%20Pipeline%20Analysis/A_Machine_Learning_Analysis_With_A_Pipeline_Aproach.ipynb',
-      icon: Workflow,
+        'Regressão Logística L2 superou ensembles mais complexos em calibração e AUC; no modo Triagem (0,25) atingiu 95,8% de sensibilidade (reduzindo falsos negativos de 49 para 7).',
+      metricBadge: 'ROC-AUC 0,919 • 95,8% Sens.',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Calibração Clínica', 'Fairness Audit', 'Saúde'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      icon: Activity,
       category: 'Machine Learning',
-    },
-    {
-      id: 'socioeconomic-clustering',
-      title: 'Clusterização Socioeconômica Global',
-      subtitle: 'Aprendizado não supervisionado para priorização de recursos',
-      description:
-        'Segmentação de países via K-Means sobre indicadores econômicos e sociais para revelar perfis latentes e apoiar alocação estratégica de recursos.',
-      problem:
-        'Classificar dezenas de países manualmente usando múltiplos indicadores (PIB, saúde, renda, inflação) dificulta decisões objetivas de priorização.',
-      approach:
-        'Padronização multivariada, análise de correlações, definição de número ótimo de clusters (Elbow/Silhouette) e agrupamento K-Means com visualização dos perfis.',
-      impact:
-        'Agrupamento claro em perfis distintos de desenvolvimento, demonstrando capacidade de extrair estrutura acionável de dados não rotulados.',
-      metricBadge: 'K-Means • Análise Multivariada',
-      year: '2024',
-      tags: ['K-Means', 'Clustering', 'Scikit-Learn', 'Pandas', 'Visualização'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Country%20Analysis%20-%20Unsupervised%20Learning%20-%20Kmeans/Unsupervised%20Learning%20-%20Kmeans%20Clustering%20-%20Country%20Analysis.ipynb',
-      icon: Globe,
-      category: 'BI & Analytics',
+      hasDemo: true,
     },
   ],
   en: [
@@ -464,80 +426,44 @@ export const PROJECTS: Record<Language, Project[]> = {
       hasDemo: true,
     },
     {
-      id: 'health-diagnostics',
-      title: 'Predictive Health Diagnostics',
-      subtitle: 'Sensitivity-driven clinical risk classification',
+      id: 'churnguard-analytics',
+      title: 'ChurnGuard Analytics — Retention & ROI',
+      subtitle: 'Calibrated HistGradientBoosting + Expected-Value ROI Simulator (Telco)',
       description:
-        'High-sensitivity Logistic Regression model tailored for preventive cardiac risk screening, emphasizing minimal false negatives and interpretable clinical metrics.',
+        'Probability-calibrated churn pipeline across 7,032 accounts (0.657 PR-AUC, 0.1365 Brier score) paired with holdout expected-value threshold optimization (+US$69,615 / +84.7% ROI).',
       problem:
-        'In preventive healthcare screening, false negatives carry severe human and operational risk; optimizing purely for raw accuracy misses critical patients.',
+        'Optimizing churn models purely for accuracy or a naive 0.50 cutoff either wastes outreach budget or misses high-MRR accounts before cancellation.',
       approach:
-        'Biostatistical EDA, clinical feature analysis, and Logistic Regression modeling focused on sensitivity/recall and balanced confusion-matrix evaluation.',
+        'Leak-free benchmark (Logistic Regression, Random Forest, HistGradientBoosting with CalibratedClassifierCV), holdout Permutation Importance, and a 16-point ROI curve over actual customer MonthlyCharges.',
       impact:
-        'Transparent, interpretable diagnostic risk baseline aligned with real-world healthcare decision criteria.',
-      metricBadge: 'Recall / Sensitivity Focus',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Logistic Regression', 'Healthcare', 'Statistics'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Heart%20Disease%20Detection%20-%20Logistic%20Regresion/Logistic%20Regression%20-%20Heart%20Disease%20Detection.ipynb',
-      icon: Activity,
-      category: 'Machine Learning',
-    },
-    {
-      id: 'churn-prediction',
-      title: 'Customer Churn Prediction Engine',
-      subtitle: 'Early detection of at-risk revenue accounts',
-      description:
-        'Supervised tree-based churn analysis (Telco) identifying key attrition drivers and actionable customer retention segments.',
-      problem:
-        'Customer acquisition is far costlier than retention, yet commercial teams lack clear visibility into which accounts are likely to churn and why.',
-      approach:
-        'Exploratory analysis of contract structures, billing, and tenure paired with Decision Trees and supervised models benchmarked on classification metrics.',
-      impact:
-        'Clear segmentation of top churn drivers (contract terms, tenure, pricing tiers) to guide targeted retention campaigns.',
-      metricBadge: 'Revenue Ops & Retention',
-      year: '2024',
-      tags: ['Python', 'Decision Trees', 'Machine Learning', 'Revenue Ops', 'EDA'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Telco%20Customer%20Churn%20Analysis%20-%20Supervised%20Learnings%20Aproaches/Supervised%20Learning%20-%20Tree%20Methods%20-%20TELCO%20Churn%20Analysis.ipynb',
+        'Shifting the operating threshold to 0.35 lifts recall from 51.4% to 71.5% at 56.9% precision, yielding +US$69,615 net expected 6-month return (Tenure 32.5% & Contract 32.2% top drivers).',
+      metricBadge: '0.657 PR-AUC • +84.7% ROI',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Calibration', 'ROI / Revenue Ops', 'Churn ML'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
       icon: Users,
       category: 'Machine Learning',
+      hasDemo: true,
     },
     {
-      id: 'ml-pipeline',
-      title: 'End-to-End ML Pipeline Architecture',
-      subtitle: 'Preprocessing, model benchmarking, and ensembling',
+      id: 'clinical-risk-ml',
+      title: 'ClinicalRisk ML — Cardiac Screening & Audit',
+      subtitle: '5×5 Repeated Stratified CV + Calibration + Subgroup Audit (n=303)',
       description:
-        'Modular Scikit-Learn workflow covering preprocessing, supervised/unsupervised modeling, ensembling, and standardized cross-validation.',
+        'Small-cohort clinical ML protocol benchmarking L2 Logistic Regression (0.919 ± 0.034 ROC-AUC, 0.1112 Brier) vs tree ensembles across 3 operating modes and sex/age subgroup audits.',
       problem:
-        'Ad-hoc notebooks frequently introduce data leakage, inconsistent preprocessing, and hard-to-reproduce model comparisons.',
+        'In preventive clinical triage, missed positive cases carry asymmetric risk and single splits on small cohorts (n=303) produce noisy estimates and poorly calibrated probabilities.',
       approach:
-        'Structured Python pipelines automating data cleaning, transformations, cross-validation, multi-model comparison, and ensembling.',
+        'Repeated 5×5 Stratified CV (25 folds), probability calibration analysis, 3 clinical decision profiles (Screening 0.25 / Balanced 0.50 / Confirmation 0.72), and sex/age subgroup performance auditing.',
       impact:
-        'Reusable experimentation template accelerating reliable model selection before production deployment.',
-      metricBadge: 'Reproducible Pipeline',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Pipelines', 'Ensembling', 'Validation'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/ML%20Pipeline%20Analysis/A_Machine_Learning_Analysis_With_A_Pipeline_Aproach.ipynb',
-      icon: Workflow,
+        'Regularized Logistic Regression outperformed tree ensembles in AUC and calibration; Screening mode (0.25) achieved 95.8% sensitivity, cutting missed positive cases from 49 down to 7.',
+      metricBadge: '0.919 ROC-AUC • 95.8% Sens.',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Clinical Calibration', 'Fairness Audit', 'Healthcare'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      icon: Activity,
       category: 'Machine Learning',
-    },
-    {
-      id: 'socioeconomic-clustering',
-      title: 'Global Socio-Economic Clustering',
-      subtitle: 'Unsupervised segmentation for resource allocation',
-      description:
-        'K-Means clustering across macroeconomic and health indicators to uncover latent country profiles and prioritize strategic aid.',
-      problem:
-        'Manually grouping countries across competing socioeconomic metrics (GDP, health, income, inflation) creates subjective prioritization.',
-      approach:
-        'Multivariate scaling, correlation analysis, optimal cluster selection, and K-Means segmentation with clear comparative visuals.',
-      impact:
-        'Actionable grouping of distinct development tiers demonstrating practical insight extraction from unlabeled data.',
-      metricBadge: 'K-Means • Multivariate EDA',
-      year: '2024',
-      tags: ['K-Means', 'Clustering', 'Scikit-Learn', 'Pandas', 'Visualization'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Country%20Analysis%20-%20Unsupervised%20Learning%20-%20Kmeans/Unsupervised%20Learning%20-%20Kmeans%20Clustering%20-%20Country%20Analysis.ipynb',
-      icon: Globe,
-      category: 'BI & Analytics',
+      hasDemo: true,
     },
   ],
   es: [
@@ -586,80 +512,44 @@ export const PROJECTS: Record<Language, Project[]> = {
       hasDemo: true,
     },
     {
-      id: 'health-diagnostics',
-      title: 'Diagnóstico Predictivo de Salud',
-      subtitle: 'Clasificación enfocada en sensibilidad clínica',
+      id: 'churnguard-analytics',
+      title: 'ChurnGuard Analytics — Retención y ROI',
+      subtitle: 'HistGradientBoosting calibrado + simulador de umbral por ROI (IBM Telco)',
       description:
-        'Modelo de Regresión Logística de alta sensibilidad diseñado para detección preventiva de riesgo cardíaco minimizando falsos negativos.',
+        'Pipeline calibrado de fuga en 7.032 clientes (PR-AUC 0,657, Brier 0,1365) con optimización económica del umbral — generando +US$ 69.615 (+84,7% ROI) en holdout.',
       problem:
-        'En tamizaje médico preventivo, los falsos negativos tienen un costo crítico; optimizar solo la exactitud global deja pacientes en riesgo sin detectar.',
+        'Optimizar modelos de churn solo por exactitud o con umbral fijo 0,50 desperdicia presupuesto comercial o deja ir clientes de alto ingreso mensual sin intervención.',
       approach:
-        'Análisis bioestadístico, ingeniería de variables clínicas y modelado con Regresión Logística priorizando sensibilidad/recall y matriz de confusión.',
+        'Benchmark sin data leakage (Logistic Regression, Random Forest e HistGradientBoosting con CalibratedClassifierCV), Permutation Importance y curva de 16 umbrales sobre MonthlyCharges reales.',
       impact:
-        'Línea base transparente e interpretable para apoyo a triaje médico, alineada con criterios reales del sector sanitario.',
-      metricBadge: 'Enfoque en Recall / Sensibilidad',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Regresión Logística', 'Salud', 'Estadística'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Heart%20Disease%20Detection%20-%20Logistic%20Regresion/Logistic%20Regression%20-%20Heart%20Disease%20Detection.ipynb',
-      icon: Activity,
-      category: 'Machine Learning',
-    },
-    {
-      id: 'churn-prediction',
-      title: 'Motor de Predicción de Fugas (Churn)',
-      subtitle: 'Detección temprana de cuentas en riesgo',
-      description:
-        'Análisis predictivo de fuga de clientes (Telco) usando modelos basados en árboles para identificar palancas de retención de ingresos.',
-      problem:
-        'Retener clientes actuales es mucho más rentable que captar nuevos, pero los equipos comerciales necesitan identificar con anticipación quién va a cancelar y por qué.',
-      approach:
-        'EDA de contratos, facturación y antigüedad combinada con árboles de decisión y métodos supervisados evaluados con métricas de clasificación.',
-      impact:
-        'Segmentación accionable de los principales factores de fuga para enfocar campañas de retención de clientes.',
-      metricBadge: 'Revenue Ops y Retención',
-      year: '2024',
-      tags: ['Python', 'Decision Trees', 'Machine Learning', 'Revenue Ops', 'EDA'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Telco%20Customer%20Churn%20Analysis%20-%20Supervised%20Learnings%20Aproaches/Supervised%20Learning%20-%20Tree%20Methods%20-%20TELCO%20Churn%20Analysis.ipynb',
+        'Ajustar el umbral operativo a 0,35 eleva el recall de 51,4% a 71,5% con 56,9% de precisión, proyectando +US$ 69.615 de retorno neto a 6 meses (Antigüedad 32,5% y Contrato 32,2%).',
+      metricBadge: 'PR-AUC 0,657 • +84,7% ROI',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Calibración', 'ROI / Revenue Ops', 'Churn ML'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/churnguard-analytics',
       icon: Users,
       category: 'Machine Learning',
+      hasDemo: true,
     },
     {
-      id: 'ml-pipeline',
-      title: 'Arquitectura de Pipeline ML End-to-End',
-      subtitle: 'Preprocesamiento, comparación de modelos y ensembling',
+      id: 'clinical-risk-ml',
+      title: 'ClinicalRisk ML — Tamizaje Cardíaco y Auditoría',
+      subtitle: 'Validación cruzada 5×5 + calibración + auditoría por subgrupos (n=303)',
       description:
-        'Flujo modular en Scikit-Learn que integra preprocesamiento, modelado supervisado/no supervisado, ensembling y evaluación estandarizada.',
+        'Modelado clínico riguroso en cohorte pequeña comparando Regresión Logística L2 (ROC-AUC 0,919 ± 0,034, Brier 0,1112) frente a árboles, con 3 modos clínicos y auditoría demográfica.',
       problem:
-        'Los notebooks aislados suelen sufrir fugas de datos (data leakage), baja reproducibilidad y comparaciones inconsistentes entre algoritmos.',
+        'En tamizaje médico preventivo, los falsos negativos tienen alto riesgo y las divisiones simples en muestras pequeñas (n=303) producen estimaciones ruidosas y mal calibradas.',
       approach:
-        'Pipelines estructurados en Python para automatizar limpieza, transformación, validación cruzada, benchmarking y ensembling.',
+        'Validación cruzada estratificada repetida 5×5 (25 folds), calibración de probabilidades, 3 modos operativos (Tamizaje 0,25 / Equilibrado 0,50 / Confirmación 0,72) y auditoría por sexo y edad.',
       impact:
-        'Plantilla reutilizable que acelera la experimentación rigurosa y la selección confiable de modelos.',
-      metricBadge: 'Pipeline Reproducible',
-      year: '2024',
-      tags: ['Python', 'Scikit-Learn', 'Pipelines', 'Ensembling', 'Validación'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/ML%20Pipeline%20Analysis/A_Machine_Learning_Analysis_With_A_Pipeline_Aproach.ipynb',
-      icon: Workflow,
+        'Regresión Logística L2 superó a ensembles complejos en AUC y calibración; en modo Tamizaje (0,25) alcanzó 95,8% de sensibilidad reduciendo casos omitidos de 49 a 7.',
+      metricBadge: 'ROC-AUC 0,919 • 95,8% Sens.',
+      year: '2026',
+      tags: ['Python', 'Scikit-Learn', 'Calibración Clínica', 'Fairness Audit', 'Salud'],
+      link: 'https://github.com/sjimenezch001/Portfolio/tree/master/clinical-risk-ml',
+      icon: Activity,
       category: 'Machine Learning',
-    },
-    {
-      id: 'socioeconomic-clustering',
-      title: 'Clustering Socioeconómico Global',
-      subtitle: 'Segmentación no supervisada para priorizar recursos',
-      description:
-        'Agrupamiento K-Means sobre indicadores macroeconómicos y de salud para detectar perfiles latentes de países y apoyar decisiones estratégicas.',
-      problem:
-        'Agrupar países manualmente combinando múltiples variables (PIB, salud, ingresos, inflación) genera criterios subjetivos.',
-      approach:
-        'Estandarización multivariada, análisis de correlaciones, selección del número óptimo de clusters y segmentación K-Means con visualización clara.',
-      impact:
-        'Clasificación objetiva de perfiles de desarrollo que demuestra extracción de estructura accionable desde datos sin etiquetas.',
-      metricBadge: 'K-Means • Análisis Multivariado',
-      year: '2024',
-      tags: ['K-Means', 'Clustering', 'Scikit-Learn', 'Pandas', 'Visualización'],
-      link: 'https://github.com/sjimenezch001/Portfolio/blob/master/Data%20Science/Country%20Analysis%20-%20Unsupervised%20Learning%20-%20Kmeans/Unsupervised%20Learning%20-%20Kmeans%20Clustering%20-%20Country%20Analysis.ipynb',
-      icon: Globe,
-      category: 'BI & Analytics',
+      hasDemo: true,
     },
   ],
 };

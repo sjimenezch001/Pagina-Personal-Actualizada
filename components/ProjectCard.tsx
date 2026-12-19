@@ -125,13 +125,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
 
   return (
     <article
-      onClick={() => onSelect(project)}
+      onClick={() => (project.hasDemo && onOpenDemo ? onOpenDemo() : onSelect(project))}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onSelect(project);
+          if (project.hasDemo && onOpenDemo) onOpenDemo();
+          else onSelect(project);
         }
       }}
       className="group relative flex flex-col h-full p-7 media-frame hover:border-line-strong hover:bg-ink-raised/70 transition-all duration-300 overflow-hidden cursor-pointer"
@@ -176,12 +177,41 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
         ))}
       </div>
 
-      <div className="pt-4 border-t border-line flex items-center justify-between label-mono text-bone-dim group-hover:text-signal transition-colors mt-auto">
-        <span className="inline-flex items-center gap-1.5">
-          <BookOpen className="w-3.5 h-3.5" />
-          {t.work.btnCaseStudy}
-        </span>
-        <span className="text-smoke">{project.year}</span>
+      <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2.5 mt-auto">
+        {project.hasDemo && onOpenDemo ? (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenDemo();
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-signal border border-signal text-ink font-mono text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
+            >
+              <Play className="w-3 h-3 fill-current" />
+              {t.work.btnLiveDemo}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(project);
+              }}
+              className="inline-flex items-center gap-1.5 label-mono text-bone-dim hover:text-bone transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              {t.work.btnCaseStudy}
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="inline-flex items-center gap-1.5 label-mono text-bone-dim group-hover:text-signal transition-colors">
+              <BookOpen className="w-3.5 h-3.5" />
+              {t.work.btnCaseStudy}
+            </span>
+            <span className="label-mono text-smoke">{project.year}</span>
+          </>
+        )}
       </div>
     </article>
   );
