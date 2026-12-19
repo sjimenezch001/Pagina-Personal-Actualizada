@@ -322,23 +322,24 @@ export const PROJECTS: Record<Language, Project[]> = {
     {
       id: 'retailpulse-ai',
       title: 'RetailPulse AI — Inteligência de Vendas & Demanda',
-      subtitle: 'Power BI + SQL + Python reproduzíveis em escala (base M5)',
+      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (base M5)',
       description:
-        'Suite analítica ponta a ponta com três relatórios executivos em Power BI validados por cálculos reproduzíveis em SQL e Python sobre 4,53 milhões de unidades observadas.',
+        'Plataforma ponta a ponta (Bronze/Silver/Gold) com 3 relatórios Power BI, backtest congelado de LightGBM (74,83% WMAPE vs 79,48% baseline), assistente auditável e prova em AWS Glue/Athena.',
       problem:
-        'Em operações de varejo e manufatura com grande volume de SKUs, indicadores divergentes entre planilhas e relatórios de BI geram ruído na tomada de decisão sobre estoque e demanda.',
+        'Em operações de varejo com centenas de SKUs, indicadores divergentes entre planilhas, relatórios BI e previsões de demanda reduzem a confiança comercial e escondem trade-offs de erro.',
       approach:
-        'Estruturei um pipeline reproduzível em SQL e Python validado diretamente contra três dashboards em Power BI (DAX), cobrindo o piloto histórico M5 com 4.530.250 unidades observadas.',
+        'Pipeline reproduzível (Parquet → pandas → DuckDB → MLflow/LightGBM L1) com 440 testes (88,15% cobertura), 3 páginas Power BI, assistente com guardrails (36/36 evals) e validação real em AWS Glue 5.0 Spark + Athena (sa-east-1).',
       impact:
-        '100% de consistência entre camada analítica (SQL/Python) e camada executiva (Power BI), oferecendo rastreabilidade completa de KPIs de demanda e desempenho comercial.',
-      metricBadge: '4,53M unidades • 3 dashboards Power BI',
+        '4.530.250 unidades observadas reconciliadas entre SQL e Power BI; LightGBM melhorou o WMAPE em -4,66 pp sobre a média móvel em todos os segmentos, com documentação transparente do trade-off de RMSE.',
+      metricBadge: '4,53M unidades • Demo ao Vivo',
       year: '2026',
-      tags: ['Power BI', 'DAX', 'SQL', 'Python', 'KPIs', 'M5 Benchmark'],
+      tags: ['Power BI', 'DuckDB / SQL', 'LightGBM', 'Python', 'AWS Glue & Athena', 'FastAPI'],
       link: 'https://github.com/sjimenezch001/retailpulse-ai',
       icon: BarChart3,
       category: 'BI & Analytics',
       featured: true,
       coverImage: '/images/retailpulse-cover.jpg',
+      hasDemo: true,
     },
     {
       id: 'health-diagnostics',
@@ -443,23 +444,24 @@ export const PROJECTS: Record<Language, Project[]> = {
     {
       id: 'retailpulse-ai',
       title: 'RetailPulse AI — Sales & Demand Intelligence',
-      subtitle: 'Reproducible Power BI + SQL + Python analytics at scale (M5)',
+      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (M5 pilot)',
       description:
-        'End-to-end analytics suite featuring three executive Power BI reports backed by reproducible SQL and Python KPI calculations across 4.53 million observed units.',
+        'End-to-end Medallion analytics platform featuring 3 Power BI reports, frozen LightGBM backtests (74.83% vs 79.48% WMAPE), a bounded AI assistant (36/36 evals), and live AWS Glue/Athena validation.',
       problem:
-        'High-SKU retail and manufacturing operations often suffer from mismatched spreadsheet metrics and BI reports, undermining trust in inventory and demand decisions.',
+        'High-SKU retail teams often struggle with mismatched spreadsheet metrics, unverified forecasts, and opaque AI answers lacking provenance or honest error trade-offs.',
       approach:
-        'Built reproducible SQL and Python validation pipelines aligned directly with three Power BI (DAX) executive dashboards over the M5 historical benchmark covering 4,530,250 observed units.',
+        'Built reproducible Bronze/Silver/Gold processing (Parquet → pandas → DuckDB → MLflow/LightGBM L1) backed by 440 passing tests (88.15% coverage), 3 Power BI pages, bounded FastAPI/Ollama assistant, and AWS Glue 5.0 Spark + Athena proof in sa-east-1.',
       impact:
-        '100% KPI reproducibility between analytical code (SQL/Python) and executive visualization (Power BI), enabling trustworthy sales and demand monitoring.',
-      metricBadge: '4.53M units • 3 Power BI reports',
+        '4,530,250 observed units reconciled across SQL and Power BI; LightGBM reduced WMAPE by -4.66 pp over rolling mean across all stores, departments, and demand tiers while transparently documenting the RMSE trade-off.',
+      metricBadge: '4.53M units • Live Interactive Demo',
       year: '2026',
-      tags: ['Power BI', 'DAX', 'SQL', 'Python', 'KPIs', 'M5 Benchmark'],
+      tags: ['Power BI', 'DuckDB / SQL', 'LightGBM', 'Python', 'AWS Glue & Athena', 'FastAPI'],
       link: 'https://github.com/sjimenezch001/retailpulse-ai',
       icon: BarChart3,
       category: 'BI & Analytics',
       featured: true,
       coverImage: '/images/retailpulse-cover.jpg',
+      hasDemo: true,
     },
     {
       id: 'health-diagnostics',
@@ -564,23 +566,24 @@ export const PROJECTS: Record<Language, Project[]> = {
     {
       id: 'retailpulse-ai',
       title: 'RetailPulse AI — Inteligencia de Ventas y Demanda',
-      subtitle: 'Power BI + SQL + Python reproducibles a escala (base M5)',
+      subtitle: 'DuckDB + LightGBM + Power BI + AWS Glue/Athena (piloto M5)',
       description:
-        'Suite analítica integral con tres reportes ejecutivos en Power BI respaldados por cálculos reproducibles en SQL y Python sobre 4,53 millones de unidades observadas.',
+        'Plataforma analítica integral (Bronze/Silver/Gold) con 3 páginas Power BI, backtest congelado de LightGBM (74,83% vs 79,48% WMAPE), asistente con guardrails (36/36) y prueba real en AWS Glue/Athena.',
       problem:
-        'En operaciones de retail y manufactura con miles de SKUs, las diferencias entre hojas de cálculo y tableros BI restan confianza a las decisiones de demanda e inventario.',
+        'En operaciones retail con cientos de SKUs, las métricas inconsistentes entre planillas, tableros BI y pronósticos opacos deterioran la confianza comercial y ocultan compromisos de error.',
       approach:
-        'Construí pipelines reproducibles en SQL y Python alineados directamente con tres dashboards ejecutivos en Power BI (DAX) sobre el piloto histórico M5 con 4.530.250 unidades observadas.',
+        'Construí un flujo reproducible (Parquet → pandas → DuckDB → MLflow/LightGBM L1) con 440 pruebas (88,15% cobertura), 3 tableros Power BI, asistente acotado en FastAPI/Ollama y validación real en AWS Glue 5.0 Spark + Athena (sa-east-1).',
       impact:
-        '100% de consistencia entre la capa analítica (SQL/Python) y la capa ejecutiva (Power BI), asegurando trazabilidad total de KPIs comerciales.',
-      metricBadge: '4,53M unidades • 3 dashboards Power BI',
+        '4.530.250 unidades observadas reconciliadas entre SQL y Power BI; LightGBM redujo el WMAPE en -4,66 pp frente a la media móvil en todos los segmentos, reportando con transparencia el trade-off en RMSE.',
+      metricBadge: '4,53M unidades • Demo en Vivo',
       year: '2026',
-      tags: ['Power BI', 'DAX', 'SQL', 'Python', 'KPIs', 'Benchmark M5'],
+      tags: ['Power BI', 'DuckDB / SQL', 'LightGBM', 'Python', 'AWS Glue & Athena', 'FastAPI'],
       link: 'https://github.com/sjimenezch001/retailpulse-ai',
       icon: BarChart3,
       category: 'BI & Analytics',
       featured: true,
       coverImage: '/images/retailpulse-cover.jpg',
+      hasDemo: true,
     },
     {
       id: 'health-diagnostics',

@@ -15,6 +15,7 @@ import Hero from './components/Hero';
 import ProjectCard from './components/ProjectCard';
 import ProjectModal from './components/ProjectModal';
 import PlantOpsDemoModal from './components/PlantOpsDemoModal';
+import RetailPulseDemoModal from './components/RetailPulseDemoModal';
 import SectionFade from './components/SectionFade';
 import Experience from './components/Experience';
 import EducationSection from './components/EducationSection';
@@ -35,7 +36,7 @@ function MainContent() {
   const { language, t } = useLanguage();
   const [filter, setFilter] = useState<ProjectFilter>('ALL');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [demoOpen, setDemoOpen] = useState(false);
+  const [activeDemoId, setActiveDemoId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const pillars = SKILL_PILLARS[language];
@@ -181,7 +182,7 @@ function MainContent() {
                   <ProjectCard
                     project={proj}
                     onSelect={setSelectedProject}
-                    onOpenDemo={proj.hasDemo ? () => setDemoOpen(true) : undefined}
+                    onOpenDemo={proj.hasDemo ? () => setActiveDemoId(proj.id) : undefined}
                   />
                 </SectionFade>
               ))}
@@ -404,9 +405,20 @@ function MainContent() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onOpenDemo={() => setDemoOpen(true)}
+        onOpenDemo={
+          selectedProject?.hasDemo
+            ? () => setActiveDemoId(selectedProject.id)
+            : undefined
+        }
       />
-      <PlantOpsDemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
+      <PlantOpsDemoModal
+        isOpen={activeDemoId === 'plantops-ai'}
+        onClose={() => setActiveDemoId(null)}
+      />
+      <RetailPulseDemoModal
+        isOpen={activeDemoId === 'retailpulse-ai'}
+        onClose={() => setActiveDemoId(null)}
+      />
     </div>
   );
 }

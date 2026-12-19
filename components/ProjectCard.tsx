@@ -107,18 +107,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
               {t.work.btnCaseStudy}
             </button>
 
-            {!project.hasDemo && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-ink border border-line-strong text-bone font-mono text-[11px] uppercase tracking-[0.12em] hover:border-bone transition-colors"
-              >
-                GitHub
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label={`${project.title} GitHub`}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-ink border border-line-strong text-bone font-mono text-[11px] uppercase tracking-[0.12em] hover:border-bone transition-colors"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </article>
