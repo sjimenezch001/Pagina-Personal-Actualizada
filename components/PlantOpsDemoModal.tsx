@@ -12,7 +12,6 @@ import {
   Clock,
   DollarSign,
 } from 'lucide-react';
-import { useLanguage } from './LanguageContext';
 import plantData from '../data/plantops_web_data.json';
 
 interface PlantOpsDemoModalProps {
@@ -22,142 +21,87 @@ interface PlantOpsDemoModalProps {
 
 type DemoTab = 'oee' | 'ml' | 'assistant';
 
-const DEMO_COPY = {
-  pt: {
-    badge: 'Demo Interativa • Dados Reais Executados em SQL + Scikit-Learn',
-    title: 'PlantOps AI — Indústria 4.0 (Manufatura de Plásticos)',
-    subtitle: '6.480 lotes • 6 máquinas em 3 linhas • 180 dias de telemetria industrial',
-    tabOee: 'OEE & Refugo (SQL)',
-    tabMl: 'ML Preditivo & Radar',
-    tabAssistant: 'Assistente Analítico',
-    lineFilter: 'Linha:',
-    shiftFilter: 'Turno:',
-    allLines: 'Todas as Linhas',
-    allShifts: 'Todos os Turnos',
-    kpiOee: 'OEE Filtrado',
-    kpiAvail: 'Disponibilidade',
-    kpiPerf: 'Performance',
-    kpiQual: 'Qualidade',
-    kpiScrap: 'Taxa de Refugo',
-    kpiLoss: 'Perda Matéria-Prima (6m)',
-    machineTableTitle: 'Desempenho por Máquina (Agregação SQL)',
-    colMachine: 'Máquina',
-    colOee: 'OEE',
-    colScrap: 'Refugo',
-    colStops: 'Paradas N/P',
-    colMttr: 'MTTR',
-    colLoss: 'Perda (US$)',
-    paretoTitle: 'Pareto de Paradas da Planta (Top Causas)',
-    mlBenchTitle: 'Benchmark Cronológico Out-of-Time (65% Treino / 15% Val / 20% Teste)',
-    mlRoiLabel: 'Economia Preventiva Anual Estimada',
-    mlRoiSub: 'Simulação conservadora (mitigação de 35% em eventos capturados no limiar calibrado)',
-    driversTitle: 'Causas Raiz de Risco (Permutation Importance no Teste)',
-    radarTitle: 'Radar Preditivo dos Últimos 7 Dias (6 Máquinas)',
-    statusMap: { CRITICAL: 'CRÍTICO', WATCH: 'ATENÇÃO', HEALTHY: 'ESTÁVEL' },
-    driverLabel: 'Fator dominante:',
-    assistantTitle: 'Consultas Rápidas de Planta (Baseadas nos Dados Reais SQL + ML)',
-    assistantPlaceholder: 'Pergunte sobre OEE, turno crítico, máquina em risco ou ROI...',
-    askBtn: 'Analisar',
-    quickQuestions: [
-      'Qual máquina tem maior risco preditivo esta semana?',
-      'Qual turno apresenta menor OEE e maior refugo?',
-      'Quais são as principais causas raiz de falhas e paradas?',
-      'Qual o retorno estimado (ROI) do modelo preditivo?',
-    ],
-    close: 'Fechar',
-  },
-  en: {
-    badge: 'Interactive Demo • Real Outputs Computed via SQL + Scikit-Learn',
-    title: 'PlantOps AI — Industry 4.0 (Plastics Manufacturing)',
-    subtitle: '6,480 production batches • 6 machines across 3 lines • 180 days telemetry',
-    tabOee: 'OEE & Scrap (SQL)',
-    tabMl: 'Predictive ML & Radar',
-    tabAssistant: 'Plant AI Insights',
-    lineFilter: 'Line:',
-    shiftFilter: 'Shift:',
-    allLines: 'All Lines',
-    allShifts: 'All Shifts',
-    kpiOee: 'Filtered OEE',
-    kpiAvail: 'Availability',
-    kpiPerf: 'Performance',
-    kpiQual: 'Quality',
-    kpiScrap: 'Scrap Rate',
-    kpiLoss: 'Raw-Material Loss (6m)',
-    machineTableTitle: 'Machine Performance Breakdown (SQL Engine)',
-    colMachine: 'Machine',
-    colOee: 'OEE',
-    colScrap: 'Scrap',
-    colStops: 'Unpl. Stops',
-    colMttr: 'MTTR',
-    colLoss: 'Loss (US$)',
-    paretoTitle: 'Plant Downtime Pareto (Top Causes)',
-    mlBenchTitle: 'Chronological Out-of-Time Benchmark (65% Train / 15% Val / 20% Test)',
-    mlRoiLabel: 'Estimated Annual Preventive Savings',
-    mlRoiSub: 'Conservative simulation (35% mitigation on caught high-risk events at calibrated threshold)',
-    driversTitle: 'Root-Cause Risk Drivers (Holdout Permutation Importance)',
-    radarTitle: 'Latest 7-Day Machine Risk Radar (6 Machines)',
-    statusMap: { CRITICAL: 'CRITICAL', WATCH: 'WATCH', HEALTHY: 'HEALTHY' },
-    driverLabel: 'Primary driver:',
-    assistantTitle: 'Instant Plant Analytics Q&A (Computed Live from SQL + ML Output)',
-    assistantPlaceholder: 'Ask about OEE, worst shift, highest-risk machine, or ROI...',
-    askBtn: 'Analyze',
-    quickQuestions: [
-      'Which machine has the highest predictive risk this week?',
-      'Which shift has the lowest OEE and highest scrap rate?',
-      'What are the top root causes of failures and downtime?',
-      'What is the estimated annual ROI of the predictive model?',
-    ],
-    close: 'Close',
-  },
-  es: {
-    badge: 'Demo Interactiva • Datos Reales Calculados con SQL + Scikit-Learn',
-    title: 'PlantOps AI — Industria 4.0 (Manufactura de Plásticos)',
-    subtitle: '6.480 lotes • 6 máquinas en 3 líneas • 180 días de telemetría industrial',
-    tabOee: 'OEE y Refugo (SQL)',
-    tabMl: 'ML Predictivo y Radar',
-    tabAssistant: 'Asistente de Planta',
-    lineFilter: 'Línea:',
-    shiftFilter: 'Turno:',
-    allLines: 'Todas las Líneas',
-    allShifts: 'Todos los Turnos',
-    kpiOee: 'OEE Filtrado',
-    kpiAvail: 'Disponibilidad',
-    kpiPerf: 'Rendimiento',
-    kpiQual: 'Calidad',
-    kpiScrap: 'Tasa de Refugo',
-    kpiLoss: 'Pérdida Materia Prima (6m)',
-    machineTableTitle: 'Desempeño por Máquina (Motor SQL)',
-    colMachine: 'Máquina',
-    colOee: 'OEE',
-    colScrap: 'Refugo',
-    colStops: 'Paradas N/P',
-    colMttr: 'MTTR',
-    colLoss: 'Pérdida (US$)',
-    paretoTitle: 'Pareto de Paradas de Planta (Causas Principales)',
-    mlBenchTitle: 'Benchmark Cronológico Out-of-Time (65% Train / 15% Val / 20% Test)',
-    mlRoiLabel: 'Ahorro Preventivo Anual Estimado',
-    mlRoiSub: 'Simulación conservadora (35% de mitigación en eventos detectados con umbral calibrado)',
-    driversTitle: 'Causas Raíz de Riesgo (Permutation Importance en Test)',
-    radarTitle: 'Radar Predictivo de los Últimos 7 Días (6 Máquinas)',
-    statusMap: { CRITICAL: 'CRÍTICO', WATCH: 'ATENCIÓN', HEALTHY: 'ESTABLE' },
-    driverLabel: 'Factor dominante:',
-    assistantTitle: 'Consultas Rápidas de Planta (Calculadas sobre Datos Reales SQL + ML)',
-    assistantPlaceholder: 'Pregunta sobre OEE, turno crítico, máquina en riesgo o ROI...',
-    askBtn: 'Analizar',
-    quickQuestions: [
-      '¿Qué máquina tiene el mayor riesgo predictivo esta semana?',
-      '¿Qué turno presenta menor OEE y mayor desperdicio?',
-      '¿Cuáles son las principales causas raíz de fallas y paradas?',
-      '¿Cuál es el retorno estimado (ROI) del modelo predictivo?',
-    ],
-    close: 'Cerrar',
-  },
+// Clean English display mappings for underlying telemetry identifiers
+const LINE_EN: Record<string, string> = {
+  'Linha A — Injeção': 'Line A — Injection Molding',
+  'Linha B — Extrusão': 'Line B — Extrusion',
+  'Linha C — Termo & Sopro': 'Line C — Thermoforming & Blow',
+};
+
+const MACHINE_TYPE_EN: Record<string, string> = {
+  'Injetora 250T': '250T Injection Molder',
+  'Injetora 350T': '350T Injection Molder',
+  'Extrusora Dupla Rosca': 'Twin-Screw Extruder',
+  'Extrusora de Perfil': 'Profile Extruder',
+  Termoformadora: 'Thermoformer',
+  'Sopradora Industrial': 'Industrial Blow Molder',
+};
+
+const SHIFT_EN: Record<string, string> = {
+  'Turno 1 (Manhã)': 'Shift 1 (Morning)',
+  'Turno 2 (Tarde)': 'Shift 2 (Afternoon)',
+  'Turno 3 (Noite)': 'Shift 3 (Night)',
+};
+
+const DOWNTIME_EN: Record<string, string> = {
+  'Setup / Troca de Molde': 'Mold Setup / Changeover',
+  'Falha Mecânica / Rolamento': 'Mechanical / Bearing Fault',
+  'Desvio Térmico': 'Thermal Drift',
+  'Ajuste de Qualidade / Refugo': 'Quality / Scrap Adjustment',
+  'Falta de Material': 'Material Shortage',
+};
+
+const toLineEn = (val: string) => LINE_EN[val] || val;
+const toMachineEn = (val: string) => MACHINE_TYPE_EN[val] || val;
+const toShiftEn = (val: string) => SHIFT_EN[val] || val;
+const toDowntimeEn = (val: string) => DOWNTIME_EN[val] || val;
+
+const COPY = {
+  badge: 'Interactive Demo • Real Outputs Computed via SQL + Scikit-Learn',
+  title: 'PlantOps AI — Industry 4.0 (Plastics Manufacturing)',
+  subtitle: '6,480 production batches • 6 machines across 3 lines • 180 days of telemetry',
+  tabOee: 'OEE & Scrap (SQL)',
+  tabMl: 'Predictive ML & Radar',
+  tabAssistant: 'Plant AI Insights',
+  lineFilter: 'Line:',
+  shiftFilter: 'Shift:',
+  allLines: 'All Lines',
+  allShifts: 'All Shifts',
+  kpiOee: 'Filtered OEE',
+  kpiAvail: 'Availability',
+  kpiPerf: 'Performance',
+  kpiQual: 'Quality',
+  kpiScrap: 'Scrap Rate',
+  kpiLoss: 'Raw-Material Loss (6m)',
+  machineTableTitle: 'Machine Performance Breakdown (SQL Engine)',
+  colMachine: 'Machine',
+  colOee: 'OEE',
+  colScrap: 'Scrap',
+  colStops: 'Unpl. Stops',
+  colMttr: 'MTTR',
+  colLoss: 'Loss (US$)',
+  paretoTitle: 'Plant Downtime Pareto (Top Causes)',
+  mlBenchTitle: 'Chronological Out-of-Time Benchmark (65% Train / 15% Val / 20% Test)',
+  mlRoiLabel: 'Estimated Annual Preventive Savings',
+  mlRoiSub:
+    'Conservative simulation (35% loss mitigation on caught high-risk events at the calibrated operating threshold)',
+  driversTitle: 'Root-Cause Risk Drivers (Holdout Permutation Importance)',
+  radarTitle: 'Latest 7-Day Machine Risk Radar (6 Machines)',
+  statusMap: { CRITICAL: 'CRITICAL', WATCH: 'WATCH', HEALTHY: 'HEALTHY' },
+  driverLabel: 'Primary driver:',
+  assistantTitle: 'Instant Plant Analytics Q&A (Computed Live from SQL + ML Output)',
+  assistantPlaceholder: 'Ask about OEE, worst shift, highest-risk machine, or ROI...',
+  askBtn: 'Analyze',
+  quickQuestions: [
+    'Which machine has the highest predictive risk this week?',
+    'Which shift has the lowest OEE and highest scrap rate?',
+    'What are the top root causes of failures and downtime?',
+    'What is the estimated annual ROI of the predictive model?',
+  ],
+  close: 'Close',
 } as const;
 
 const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }) => {
-  const { language } = useLanguage();
-  const copy = DEMO_COPY[language];
-
   const [activeTab, setActiveTab] = useState<DemoTab>('oee');
   const [selectedLine, setSelectedLine] = useState<string>('ALL');
   const [selectedShift, setSelectedShift] = useState<string>('ALL');
@@ -219,8 +163,8 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
     for (const r of rows) {
       const cur = byMachineMap.get(r.machine_id) || {
         machine_id: r.machine_id,
-        machine_type: r.machine_type,
-        line_id: r.line_id,
+        machine_type: toMachineEn(r.machine_type),
+        line_id: toLineEn(r.line_id),
         batches: 0,
         units: 0,
         scrap: 0,
@@ -267,7 +211,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
       const scrap = sRows.reduce((a, r) => a + r.total_scrap_units, 0);
       const oee = sRows.reduce((a, r) => a + r.oee_pct * r.batches, 0) / (batches || 1);
       return {
-        shift,
+        shift: toShiftEn(shift),
         oee: Number(oee.toFixed(1)),
         scrapRate: Number(((scrap / (units || 1)) * 100).toFixed(2)),
       };
@@ -285,70 +229,63 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
     const topPareto = plantData.pareto[0];
     const bestBench = plantData.ml.benchmarks.find((b) => b.model === plantData.ml.best_model)!;
 
-    if (query.includes('máquina') || query.includes('maquina') || query.includes('machine') || query.includes('risco') || query.includes('risk') || query.includes('riesgo')) {
-      if (language === 'pt') {
-        setAnswer(
-          `Alerta prioritário: ${topRisk.machine_id} (${topRisk.machine_type} — ${topRisk.line_id}) lidera o radar dos últimos 7 dias com risco médio de ${topRisk.avg_risk_pct}% (pico de ${topRisk.peak_risk_pct}%). Fator dominante: ${topRisk.top_driver.pt} (vibração média ${topRisk.avg_vibration} mm/s, ${topRisk.hours_since_pm}h desde a última preventiva). Em segundo lugar em estado de atenção está ${secondRisk.machine_id} (${secondRisk.avg_risk_pct}%). Ação recomendada: antecipar inspeção de rolamentos e recalibração térmica na próxima janela de setup.`
-        );
-      } else if (language === 'en') {
-        setAnswer(
-          `Top alert: ${topRisk.machine_id} (${topRisk.machine_type} — ${topRisk.line_id}) leads the 7-day predictive radar with ${topRisk.avg_risk_pct}% average risk (${topRisk.peak_risk_pct}% peak). Dominant driver: ${topRisk.top_driver.en} (avg vibration ${topRisk.avg_vibration} mm/s, ${topRisk.hours_since_pm}h since last PM). Runner-up on watch: ${secondRisk.machine_id} (${secondRisk.avg_risk_pct}%). Recommended action: schedule preventive bearing inspection and thermal recalibration at the next changeover.`
-        );
-      } else {
-        setAnswer(
-          `Alerta prioritaria: ${topRisk.machine_id} (${topRisk.machine_type} — ${topRisk.line_id}) lidera el radar de 7 días con ${topRisk.avg_risk_pct}% de riesgo medio (pico de ${topRisk.peak_risk_pct}%). Factor dominante: ${topRisk.top_driver.es} (vibración media ${topRisk.avg_vibration} mm/s, ${topRisk.hours_since_pm}h desde la última preventiva). En segundo lugar en atención está ${secondRisk.machine_id} (${secondRisk.avg_risk_pct}%). Acción recomendada: anticipar inspección mecánica y recalibración térmica en el próximo cambio de molde.`
-        );
-      }
+    if (
+      query.includes('machine') ||
+      query.includes('máquina') ||
+      query.includes('maquina') ||
+      query.includes('risk') ||
+      query.includes('risco') ||
+      query.includes('riesgo')
+    ) {
+      setAnswer(
+        `Priority alert: ${topRisk.machine_id} (${toMachineEn(topRisk.machine_type)} — ${toLineEn(
+          topRisk.line_id
+        )}) leads the 7-day predictive risk radar with ${topRisk.avg_risk_pct}% average risk (${
+          topRisk.peak_risk_pct
+        }% peak). Dominant driver: ${topRisk.top_driver.en} (avg vibration ${
+          topRisk.avg_vibration
+        } mm/s, ${topRisk.hours_since_pm}h since last preventive maintenance). Runner-up on watch: ${
+          secondRisk.machine_id
+        } (${secondRisk.avg_risk_pct}%). Recommended action: schedule preventive bearing inspection and thermal recalibration at the next mold changeover.`
+      );
       return;
     }
 
-    if (query.includes('turno') || query.includes('shift')) {
-      if (language === 'pt') {
-        setAnswer(
-          `O turno mais crítico é ${worstShift.shift}, com OEE médio de ${worstShift.oee}% e taxa de refugo de ${worstShift.scrapRate}% — contra ${bestShift.oee}% de OEE e ${bestShift.scrapRate}% de refugo no ${bestShift.shift}. Recomendação Lean/PDCA: padronizar o checklist de passagem de turno e monitoramento térmico no início do turno noturno.`
-        );
-      } else if (language === 'en') {
-        setAnswer(
-          `The most constrained shift is ${worstShift.shift}, averaging ${worstShift.oee}% OEE and ${worstShift.scrapRate}% scrap rate—compared to ${bestShift.oee}% OEE and ${bestShift.scrapRate}% scrap during ${bestShift.shift}. Recommended Lean/PDCA action: standardize shift-handover thermal checklists and automated drift alerts overnight.`
-        );
-      } else {
-        setAnswer(
-          `El turno más crítico es ${worstShift.shift}, con OEE promedio de ${worstShift.oee}% y tasa de refugo de ${worstShift.scrapRate}% — frente a ${bestShift.oee}% de OEE y ${bestShift.scrapRate}% de refugo en ${bestShift.shift}. Recomendación Lean/PDCA: estandarizar el checklist de cambio de turno y alertas térmicas nocturnas.`
-        );
-      }
+    if (query.includes('shift') || query.includes('turno')) {
+      setAnswer(
+        `The most constrained shift is ${worstShift.shift}, averaging ${worstShift.oee}% OEE and ${worstShift.scrapRate}% scrap rate—compared to ${bestShift.oee}% OEE and ${bestShift.scrapRate}% scrap during ${bestShift.shift}. Recommended Lean/PDCA action: standardize shift-handover thermal checklists and enable automated drift alerts during overnight runs.`
+      );
       return;
     }
 
-    if (query.includes('roi') || query.includes('retorno') || query.includes('econom') || query.includes('ahorr') || query.includes('saving')) {
-      if (language === 'pt') {
-        setAnswer(
-          `Com o modelo ${plantData.ml.best_model} (PR-AUC ${bestBench.pr_auc}, Precisão ${(bestBench.precision * 100).toFixed(1)}%, Recall ${(bestBench.recall * 100).toFixed(1)}%), a simulação conservadora (mitigando 35% das perdas de refugo e paradas nos eventos capturados) estima uma economia anual de US$ ${plantData.ml.est_annual_savings_usd.toLocaleString('en-US')}. Somente o refugo de matéria-prima somou US$ ${plantData.overall.scrap_cost_6m_usd.toLocaleString('en-US')} em 6 meses.`
-        );
-      } else if (language === 'en') {
-        setAnswer(
-          `Using ${plantData.ml.best_model} (PR-AUC ${bestBench.pr_auc}, Precision ${(bestBench.precision * 100).toFixed(1)}%, Recall ${(bestBench.recall * 100).toFixed(1)}%), a conservative simulation (mitigating 35% of scrap + unplanned downtime on caught events) estimates US$ ${plantData.ml.est_annual_savings_usd.toLocaleString('en-US')}/year in preventive savings. Raw-material scrap alone totaled US$ ${plantData.overall.scrap_cost_6m_usd.toLocaleString('en-US')} over 6 months.`
-        );
-      } else {
-        setAnswer(
-          `Con el modelo ${plantData.ml.best_model} (PR-AUC ${bestBench.pr_auc}, Precisión ${(bestBench.precision * 100).toFixed(1)}%, Recall ${(bestBench.recall * 100).toFixed(1)}%), una simulación conservadora (mitigando 35% de pérdidas en eventos detectados) estima US$ ${plantData.ml.est_annual_savings_usd.toLocaleString('en-US')}/año de ahorro preventivo. Solo el desperdicio de materia prima sumó US$ ${plantData.overall.scrap_cost_6m_usd.toLocaleString('en-US')} en 6 meses.`
-        );
-      }
+    if (
+      query.includes('roi') ||
+      query.includes('return') ||
+      query.includes('saving') ||
+      query.includes('cost') ||
+      query.includes('econom')
+    ) {
+      setAnswer(
+        `Using ${plantData.ml.best_model} (ROC-AUC ${bestBench.roc_auc}, PR-AUC ${
+          bestBench.pr_auc
+        }, Precision ${(bestBench.precision * 100).toFixed(1)}%, Recall ${(
+          bestBench.recall * 100
+        ).toFixed(1)}%), a conservative simulation (mitigating 35% of scrap + unplanned downtime costs on true-positive alerts) estimates US$ ${plantData.ml.est_annual_savings_usd.toLocaleString(
+          'en-US'
+        )}/year in preventive savings. Raw-material scrap alone totaled US$ ${plantData.overall.scrap_cost_6m_usd.toLocaleString(
+          'en-US'
+        )} over the 6-month baseline.`
+      );
       return;
     }
 
-    if (language === 'pt') {
-      setAnswer(
-        `No modelo preditivo (Permutation Importance no conjunto out-of-time), os 2 principais fatores de risco são ${topDriver.label.pt} (${topDriver.importance_pct}%) e ${secondDriver.label.pt} (${secondDriver.importance_pct}%). No Pareto de paradas da planta, a maior perda de tempo vem de "${topPareto.downtime_reason}" (${topPareto.share_pct}% do total de paradas, ${topPareto.events} ocorrências). O OEE geral da planta está em ${plantData.overall.oee_pct}%.`
-      );
-    } else if (language === 'en') {
-      setAnswer(
-        `In out-of-time permutation importance, the top two failure/scrap drivers are ${topDriver.label.en} (${topDriver.importance_pct}%) and ${secondDriver.label.en} (${secondDriver.importance_pct}%). In the plant downtime Pareto, "${topPareto.downtime_reason}" accounts for ${topPareto.share_pct}% of total downtime (${topPareto.events} events). Overall plant OEE stands at ${plantData.overall.oee_pct}%.`
-      );
-    } else {
-      setAnswer(
-        `En la importancia de variables out-of-time, los dos mayores impulsores de fallas y refugo son ${topDriver.label.es} (${topDriver.importance_pct}%) y ${secondDriver.label.es} (${secondDriver.importance_pct}%). En el Pareto de paradas, "${topPareto.downtime_reason}" explica el ${topPareto.share_pct}% del tiempo detenido (${topPareto.events} eventos). El OEE general está en ${plantData.overall.oee_pct}%.`
-      );
-    }
+    setAnswer(
+      `In out-of-time permutation importance, the top two failure & scrap drivers are ${topDriver.label.en} (${topDriver.importance_pct}%) and ${secondDriver.label.en} (${secondDriver.importance_pct}%). In the plant downtime Pareto, "${toDowntimeEn(
+        topPareto.downtime_reason
+      )}" accounts for ${topPareto.share_pct}% of total downtime (${
+        topPareto.events
+      } occurrences). Overall plant OEE currently stands at ${plantData.overall.oee_pct}%.`
+    );
   };
 
   if (!isOpen) return null;
@@ -376,22 +313,22 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ice bg-ink border border-line px-3 py-0.5 rounded-full mb-2">
                 <Factory className="w-3 h-3 text-signal" />
-                {copy.badge}
+                {COPY.badge}
               </div>
               <h3
                 id="plantops-demo-title"
                 className="font-display text-xl sm:text-2xl uppercase tracking-[0.01em] text-bone"
               >
-                {copy.title}
+                {COPY.title}
                 <span className="text-signal">.</span>
               </h3>
-              <p className="text-xs text-bone-dim mt-0.5">{copy.subtitle}</p>
+              <p className="text-xs text-bone-dim mt-0.5">{COPY.subtitle}</p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              aria-label={copy.close}
+              aria-label={COPY.close}
               className="p-2 rounded-full bg-ink border border-line-strong text-bone hover:bg-bone hover:text-ink transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -402,9 +339,9 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
           <div className="flex flex-wrap gap-2 mt-4">
             {(
               [
-                { id: 'oee', label: copy.tabOee, icon: BarChart3 },
-                { id: 'ml', label: copy.tabMl, icon: Cpu },
-                { id: 'assistant', label: copy.tabAssistant, icon: Sparkles },
+                { id: 'oee', label: COPY.tabOee, icon: BarChart3 },
+                { id: 'ml', label: COPY.tabMl, icon: Cpu },
+                { id: 'assistant', label: COPY.tabAssistant, icon: Sparkles },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -434,32 +371,32 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
             <>
               <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-[0.75rem] bg-ink border border-line">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="label-mono text-smoke">{copy.lineFilter}</span>
+                  <span className="label-mono text-smoke">{COPY.lineFilter}</span>
                   <select
                     value={selectedLine}
                     onChange={(e) => setSelectedLine(e.target.value)}
                     className="bg-ink-soft border border-line-strong rounded-full px-3 py-1.5 text-xs text-bone focus:outline-none focus:border-ice"
                   >
-                    <option value="ALL">{copy.allLines}</option>
+                    <option value="ALL">{COPY.allLines}</option>
                     {plantData.meta.lines.map((line) => (
                       <option key={line} value={line}>
-                        {line}
+                        {toLineEn(line)}
                       </option>
                     ))}
                   </select>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="label-mono text-smoke">{copy.shiftFilter}</span>
+                  <span className="label-mono text-smoke">{COPY.shiftFilter}</span>
                   <select
                     value={selectedShift}
                     onChange={(e) => setSelectedShift(e.target.value)}
                     className="bg-ink-soft border border-line-strong rounded-full px-3 py-1.5 text-xs text-bone focus:outline-none focus:border-ice"
                   >
-                    <option value="ALL">{copy.allShifts}</option>
+                    <option value="ALL">{COPY.allShifts}</option>
                     {plantData.meta.shifts.map((shift) => (
                       <option key={shift} value={shift}>
-                        {shift}
+                        {toShiftEn(shift)}
                       </option>
                     ))}
                   </select>
@@ -469,31 +406,31 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div className="p-4 rounded-[0.75rem] bg-signal/12 border border-signal/40">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal">
-                    {copy.kpiOee}
+                    {COPY.kpiOee}
                   </div>
                   <div className="font-display text-3xl text-bone mt-1">{aggregated.oeePct}%</div>
                 </div>
                 <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
-                    {copy.kpiAvail}
+                    {COPY.kpiAvail}
                   </div>
                   <div className="font-display text-3xl text-bone mt-1">{aggregated.availPct}%</div>
                 </div>
                 <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
-                    {copy.kpiPerf}
+                    {COPY.kpiPerf}
                   </div>
                   <div className="font-display text-3xl text-bone mt-1">{aggregated.perfPct}%</div>
                 </div>
                 <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
-                    {copy.kpiQual}
+                    {COPY.kpiQual}
                   </div>
                   <div className="font-display text-3xl text-ice mt-1">{aggregated.qualPct}%</div>
                 </div>
                 <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
-                    {copy.kpiScrap}
+                    {COPY.kpiScrap}
                   </div>
                   <div className="font-display text-3xl text-amber-300 mt-1">
                     {aggregated.scrapRatePct}%
@@ -501,7 +438,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
                 <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
-                    {copy.kpiLoss}
+                    {COPY.kpiLoss}
                   </div>
                   <div className="font-display text-2xl text-signal mt-1">
                     US$ {aggregated.totalScrapCost.toLocaleString('en-US')}
@@ -511,18 +448,18 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
 
               <div className="rounded-[0.75rem] bg-ink border border-line overflow-hidden">
                 <div className="px-4 py-3 border-b border-line label-mono text-ice">
-                  {copy.machineTableTitle}
+                  {COPY.machineTableTitle}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-ink-soft text-smoke font-mono uppercase text-[10px] tracking-[0.12em]">
                       <tr>
-                        <th className="py-2.5 px-4">{copy.colMachine}</th>
-                        <th className="py-2.5 px-4">{copy.colOee}</th>
-                        <th className="py-2.5 px-4">{copy.colScrap}</th>
-                        <th className="py-2.5 px-4">{copy.colStops}</th>
-                        <th className="py-2.5 px-4">{copy.colMttr}</th>
-                        <th className="py-2.5 px-4 text-right">{copy.colLoss}</th>
+                        <th className="py-2.5 px-4">{COPY.colMachine}</th>
+                        <th className="py-2.5 px-4">{COPY.colOee}</th>
+                        <th className="py-2.5 px-4">{COPY.colScrap}</th>
+                        <th className="py-2.5 px-4">{COPY.colStops}</th>
+                        <th className="py-2.5 px-4">{COPY.colMttr}</th>
+                        <th className="py-2.5 px-4 text-right">{COPY.colLoss}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-line">
@@ -565,13 +502,15 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
               <div className="rounded-[0.75rem] bg-ink border border-line p-5">
                 <div className="flex items-center gap-2 label-mono text-ice mb-4">
                   <Clock className="w-3.5 h-3.5 text-signal" />
-                  {copy.paretoTitle}
+                  {COPY.paretoTitle}
                 </div>
                 <div className="space-y-3">
                   {plantData.pareto.map((item) => (
                     <div key={item.downtime_reason}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-bone font-medium">{item.downtime_reason}</span>
+                        <span className="text-bone font-medium">
+                          {toDowntimeEn(item.downtime_reason)}
+                        </span>
                         <span className="font-mono text-bone-dim">
                           {item.share_pct}% ({Math.round(item.total_min / 60)}h • {item.events}x)
                         </span>
@@ -597,18 +536,18 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                   <div>
                     <div className="inline-flex items-center gap-1.5 label-mono text-ice mb-2">
                       <DollarSign className="w-3.5 h-3.5 text-signal" />
-                      {copy.mlRoiLabel}
+                      {COPY.mlRoiLabel}
                     </div>
                     <div className="font-display text-4xl text-bone">
                       US$ {plantData.ml.est_annual_savings_usd.toLocaleString('en-US')}/yr
                     </div>
                   </div>
-                  <p className="text-xs text-bone-dim mt-3 leading-relaxed">{copy.mlRoiSub}</p>
+                  <p className="text-xs text-bone-dim mt-3 leading-relaxed">{COPY.mlRoiSub}</p>
                 </div>
 
                 <div className="lg:col-span-2 rounded-[0.75rem] bg-ink border border-line overflow-hidden">
                   <div className="px-4 py-3 border-b border-line label-mono text-ice">
-                    {copy.mlBenchTitle}
+                    {COPY.mlBenchTitle}
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
@@ -657,13 +596,13 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
               <div className="rounded-[0.75rem] bg-ink border border-line p-5">
                 <div className="flex items-center gap-2 label-mono text-ice mb-4">
                   <Activity className="w-3.5 h-3.5 text-signal" />
-                  {copy.driversTitle}
+                  {COPY.driversTitle}
                 </div>
                 <div className="space-y-3">
                   {plantData.ml.feature_importance.slice(0, 6).map((fi) => (
                     <div key={fi.feature}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-bone font-medium">{fi.label[language]}</span>
+                        <span className="text-bone font-medium">{fi.label.en}</span>
                         <span className="font-mono text-signal font-semibold">
                           {fi.importance_pct}%
                         </span>
@@ -680,7 +619,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
               </div>
 
               <div>
-                <div className="label-mono text-ice mb-3">{copy.radarTitle}</div>
+                <div className="label-mono text-ice mb-3">{COPY.radarTitle}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {plantData.ml.machine_radar.map((m) => (
                     <div
@@ -692,7 +631,9 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                           <div className="font-display text-lg uppercase text-bone">
                             {m.machine_id}
                           </div>
-                          <div className="text-[11px] text-smoke">{m.machine_type}</div>
+                          <div className="text-[11px] text-smoke">
+                            {toMachineEn(m.machine_type)}
+                          </div>
                         </div>
                         <span
                           className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border ${statusColor(
@@ -704,7 +645,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                           ) : (
                             <AlertTriangle className="w-3 h-3" />
                           )}
-                          {copy.statusMap[m.status as keyof typeof copy.statusMap]}
+                          {COPY.statusMap[m.status as keyof typeof COPY.statusMap]}
                         </span>
                       </div>
 
@@ -717,8 +658,8 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
 
                       <div className="text-xs text-bone-dim border-t border-line pt-2.5 space-y-1">
                         <div>
-                          <span className="text-smoke">{copy.driverLabel}</span>{' '}
-                          <span className="text-bone font-medium">{m.top_driver[language]}</span>
+                          <span className="text-smoke">{COPY.driverLabel}</span>{' '}
+                          <span className="text-bone font-medium">{m.top_driver.en}</span>
                         </div>
                         <div className="font-mono text-[10px] text-smoke">
                           Vib: {m.avg_vibration} mm/s • PM: {m.hours_since_pm}h • Scrap:{' '}
@@ -738,11 +679,11 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
               <div className="p-5 rounded-[0.75rem] bg-ink border border-line">
                 <div className="flex items-center gap-2 label-mono text-ice mb-3">
                   <Sparkles className="w-3.5 h-3.5 text-signal" />
-                  {copy.assistantTitle}
+                  {COPY.assistantTitle}
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {copy.quickQuestions.map((qq) => (
+                  {COPY.quickQuestions.map((qq) => (
                     <button
                       key={qq}
                       type="button"
@@ -768,7 +709,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                     type="text"
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
-                    placeholder={copy.assistantPlaceholder}
+                    placeholder={COPY.assistantPlaceholder}
                     className="flex-1 px-4 py-2.5 rounded-full bg-ink-soft border border-line-strong text-sm text-bone placeholder:text-smoke focus:outline-none focus:border-ice"
                   />
                   <button
@@ -776,7 +717,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                     className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-xs font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    {copy.askBtn}
+                    {COPY.askBtn}
                   </button>
                 </form>
               </div>
