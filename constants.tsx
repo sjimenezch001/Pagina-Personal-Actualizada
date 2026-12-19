@@ -19,7 +19,7 @@ import {
 } from './types';
 
 export const EMAIL_ADDRESS = 'santiago.jimenezc@outlook.com';
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/santiago-a-jimenez-a9b199227';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/santiago-a-jimenez';
 export const GITHUB_URL = 'https://github.com/sjimenezch001';
 
 export const SOCIAL_LINKS: SocialLink[] = [
