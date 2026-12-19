@@ -62,24 +62,28 @@ function MainContent() {
   };
 
   return (
-    <div className="font-body text-text-main bg-page min-h-screen selection:bg-accent/25 selection:text-white">
+    <div className="font-body text-bone bg-ink min-h-screen selection:bg-signal/30 selection:text-bone">
       <NavBar />
 
       <main>
         <Hero />
 
-        {/* Dual-Pillar Technical Stack Section */}
-        <section className="container py-16 md:py-20">
+        {/* 01 — Dual-Pillar Technical Stack */}
+        <section className="container py-20 md:py-24 border-t border-line">
           <SectionFade>
-            <div className="mb-10">
-              <span className="text-xs font-mono font-semibold tracking-wider uppercase text-accent mb-3 flex items-center gap-2">
-                <span className="w-7 h-[1px] bg-accent" />
-                {t.skills.eyebrow}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading text-white mb-3">
+            <div className="mb-12">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="label-mono text-signal">01</span>
+                <span className="w-8 h-px bg-line-strong" />
+                <span className="label-mono text-bone-dim">{t.skills.eyebrow}</span>
+              </div>
+              <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl text-bone mb-4">
                 {t.skills.title}
+                <span className="text-signal">.</span>
               </h2>
-              <p className="text-text-muted max-w-2xl text-base">{t.skills.subtitle}</p>
+              <p className="text-bone-dim max-w-2xl text-base leading-relaxed">
+                {t.skills.subtitle}
+              </p>
             </div>
           </SectionFade>
 
@@ -87,25 +91,25 @@ function MainContent() {
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <SectionFade key={pillar.title} delay={idx * 100}>
-                  <div className="bg-card border border-border rounded-2xl p-7 md:p-8 h-full hover:border-accent/35 transition-colors">
+                <SectionFade key={pillar.title} delay={idx * 90}>
+                  <div className="media-frame p-7 md:p-8 h-full hover:border-line-strong transition-colors">
                     <div className="flex items-start gap-4 mb-6">
-                      <div className="p-3 rounded-xl bg-page border border-accent/30 text-accent shrink-0">
-                        <Icon className="w-6 h-6" />
+                      <div className="p-2.5 rounded-full bg-ink border border-line-strong text-signal shrink-0">
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold font-heading text-white">
+                        <h3 className="font-display text-2xl uppercase tracking-[0.01em] text-bone">
                           {pillar.title}
                         </h3>
-                        <p className="text-sm text-text-muted mt-1">{pillar.subtitle}</p>
+                        <p className="text-sm text-bone-dim mt-1">{pillar.subtitle}</p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-line">
                       {pillar.items.map((item) => (
                         <span
                           key={item}
-                          className="text-xs sm:text-[13px] font-medium text-zinc-200 px-3 py-1.5 rounded-lg bg-page border border-border/80 hover:border-accent/40 transition-colors"
+                          className="font-mono text-[11px] text-bone px-3 py-1.5 rounded-full bg-ink border border-line hover:border-ice/50 transition-colors"
                         >
                           {item}
                         </span>
@@ -118,26 +122,30 @@ function MainContent() {
           </div>
         </section>
 
-        {/* Experience Section */}
+        {/* 02 — Real Experience Timeline */}
         <Experience />
 
-        {/* Work / Projects Section */}
-        <section id="work" className="container py-20 md:py-24 border-t border-border/70">
+        {/* 03 — Selected Work / Projects */}
+        <section id="work" className="container py-20 md:py-24 border-t border-line">
           <SectionFade>
-            <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
-                <span className="text-xs font-mono font-semibold tracking-wider uppercase text-accent mb-3 flex items-center gap-2">
-                  <span className="w-7 h-[1px] bg-accent" />
-                  {t.work.eyebrow}
-                </span>
-                <h2 className="text-3xl md:text-5xl font-bold font-heading mb-3 text-white">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="label-mono text-signal">03</span>
+                  <span className="w-8 h-px bg-line-strong" />
+                  <span className="label-mono text-bone-dim">{t.work.eyebrow}</span>
+                </div>
+                <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl text-bone mb-4">
                   {t.work.title}
+                  <span className="text-signal">.</span>
                 </h2>
-                <p className="text-text-muted max-w-xl text-base">{t.work.subtitle}</p>
+                <p className="text-bone-dim max-w-xl text-base leading-relaxed">
+                  {t.work.subtitle}
+                </p>
               </div>
 
-              {/* Category Filter Pills */}
-              <div className="inline-flex flex-wrap gap-2">
+              {/* Pill Filter Controls */}
+              <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-full border border-line bg-ink-soft/70 w-fit">
                 {(
                   [
                     { key: 'ALL', label: t.work.filterAll },
@@ -151,10 +159,10 @@ function MainContent() {
                       key={tab.key}
                       type="button"
                       onClick={() => setFilter(tab.key)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all ${
+                      className={`px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] transition-all cursor-pointer ${
                         active
-                          ? 'bg-accent text-page border-accent'
-                          : 'bg-card border-border text-text-muted hover:text-white hover:border-accent/40'
+                          ? 'bg-bone text-ink font-semibold'
+                          : 'text-bone-dim hover:text-bone'
                       }`}
                     >
                       {tab.label}
@@ -183,46 +191,50 @@ function MainContent() {
           {/* Curated Senior Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {gridProjects.map((project, index) => (
-              <SectionFade key={project.id} delay={index * 90}>
+              <SectionFade key={project.id} delay={index * 80}>
                 <ProjectCard project={project} onSelect={setSelectedProject} />
               </SectionFade>
             ))}
           </div>
 
-          <SectionFade delay={200}>
-            <div className="mt-10 flex justify-center">
+          <SectionFade delay={180}>
+            <div className="mt-12 flex justify-center">
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-accent-light px-5 py-2.5 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors"
+                className="group inline-flex items-center gap-3 text-sm font-medium text-bone hover:text-bone transition-colors"
               >
-                {t.work.moreOnGitHub}
-                <ArrowUpRight className="w-4 h-4" />
+                <span className="link-line">{t.work.moreOnGitHub}</span>
+                <span className="w-8 h-8 rounded-full border border-line-strong text-bone inline-flex items-center justify-center transition-all duration-300 group-hover:bg-bone group-hover:text-ink group-hover:rotate-45">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
               </a>
             </div>
           </SectionFade>
         </section>
 
-        {/* Education, Certifications & Languages */}
+        {/* 04 — Education, Certifications & Languages */}
         <EducationSection />
 
-        {/* About Section (No generic stock photo — custom Dual-Pillar visual card) */}
-        <section id="about" className="container py-20 md:py-24 border-t border-border/70">
+        {/* 05 — About / Philosophy & Hybrid Blueprint */}
+        <section id="about" className="container py-20 md:py-24 border-t border-line">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <SectionFade className="lg:col-span-6">
-              <span className="text-xs font-mono font-semibold tracking-wider uppercase text-accent mb-3 flex items-center gap-2">
-                <span className="w-7 h-[1px] bg-accent" />
-                {t.about.eyebrow}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6 text-white">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="label-mono text-signal">05</span>
+                <span className="w-8 h-px bg-line-strong" />
+                <span className="label-mono text-bone-dim">{t.about.eyebrow}</span>
+              </div>
+              <h2 className="display-heading text-4xl sm:text-5xl text-bone mb-6">
                 {t.about.title}
+                <span className="text-signal">.</span>
               </h2>
-              <div className="space-y-5 text-text-muted text-base md:text-lg leading-relaxed font-light">
+              <div className="space-y-5 text-bone/75 text-base md:text-lg leading-[1.72] font-normal">
                 <p>{t.about.p1}</p>
-                <p className="border-l-2 border-accent pl-5 italic text-zinc-200/90">
+                <p className="border-l-2 border-signal pl-5 italic text-bone/90">
                   {t.about.p2Start}{' '}
-                  <strong className="text-white font-semibold not-italic">
+                  <strong className="text-bone font-semibold not-italic">
                     {t.about.p2Bold}
                   </strong>
                   {t.about.p2End}
@@ -231,38 +243,38 @@ function MainContent() {
             </SectionFade>
 
             <SectionFade delay={140} className="lg:col-span-6">
-              <div className="rounded-2xl bg-card border border-border p-6 md:p-7 relative overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-48 h-48 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-5">
-                  <Layers className="w-4 h-4" />
+              <div className="media-frame p-6 md:p-7 relative overflow-hidden">
+                <div className="absolute -top-20 -right-20 w-52 h-52 rounded-full hero-glow-ice pointer-events-none" />
+                <div className="flex items-center gap-2 label-mono text-ice mb-5">
+                  <Layers className="w-3.5 h-3.5 text-signal" />
                   {t.about.pillarCardTitle}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                  <div className="p-4 rounded-xl bg-page/85 border border-border/80">
-                    <div className="flex items-center gap-2 text-sm font-bold text-white mb-3">
-                      <Factory className="w-4 h-4 text-accent" />
+                  <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                    <div className="flex items-center gap-2 font-display text-lg uppercase text-bone mb-3">
+                      <Factory className="w-4 h-4 text-signal" />
                       {t.about.pillarLeftTitle}
                     </div>
-                    <ul className="space-y-1.5 text-xs text-text-muted">
+                    <ul className="space-y-2 text-xs text-bone-dim">
                       {t.about.pillarLeftItems.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                          <span className="w-1 h-1 rounded-full bg-signal mt-1.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-page/85 border border-border/80">
-                    <div className="flex items-center gap-2 text-sm font-bold text-white mb-3">
-                      <Database className="w-4 h-4 text-accent" />
+                  <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                    <div className="flex items-center gap-2 font-display text-lg uppercase text-bone mb-3">
+                      <Database className="w-4 h-4 text-ice" />
                       {t.about.pillarRightTitle}
                     </div>
-                    <ul className="space-y-1.5 text-xs text-text-muted">
+                    <ul className="space-y-2 text-xs text-bone-dim">
                       {t.about.pillarRightItems.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                          <span className="w-1 h-1 rounded-full bg-ice mt-1.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -270,11 +282,11 @@ function MainContent() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-accent/10 border border-accent/25">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-accent-light mb-1">
+                <div className="p-4 rounded-[0.75rem] bg-signal/10 border border-signal/30">
+                  <div className="label-mono text-signal mb-1.5">
                     {t.about.pillarResultLabel}
                   </div>
-                  <p className="text-sm text-zinc-100 leading-relaxed">
+                  <p className="text-sm text-bone leading-relaxed">
                     {t.about.pillarResultText}
                   </p>
                 </div>
@@ -283,66 +295,71 @@ function MainContent() {
           </div>
         </section>
 
-        {/* Clean, Privacy-Safe Contact Section */}
-        <section id="contact" className="container py-20 md:py-24">
+        {/* 06 — Privacy-First Contact Section */}
+        <section id="contact" className="container py-20 md:py-24 border-t border-line">
           <SectionFade>
-            <div className="max-w-3xl mx-auto bg-card border border-border rounded-2xl p-7 md:p-12 relative overflow-hidden shadow-2xl">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-1 bg-gradient-to-r from-transparent via-accent to-transparent" />
+            <div className="max-w-3xl mx-auto media-frame p-7 md:p-12 relative overflow-hidden">
+              <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full hero-glow-ice pointer-events-none" />
 
-              <div className="text-center mb-8">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full mb-5">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+              <div className="text-center mb-9 relative z-10">
+                <div className="inline-flex items-center gap-2 label-mono text-ice bg-ink border border-line px-3.5 py-1.5 rounded-full mb-6">
+                  <ShieldCheck className="w-3.5 h-3.5 text-signal" />
                   {t.contactSection.availabilityBadge}
-                </span>
+                </div>
 
-                <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">
-                  {t.contactSection.title}
+                <h2 className="display-heading text-4xl sm:text-5xl text-bone mb-4">
+                  {t.contactSection.title.replace(/\?$/, '')}
+                  <span className="text-signal">?</span>
                 </h2>
-                <p className="text-text-muted text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+                <p className="text-bone-dim text-base md:text-lg leading-relaxed max-w-xl mx-auto">
                   {t.contactSection.text}
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-center gap-3.5 mb-8">
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3.5 mb-8 relative z-10">
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-page font-semibold text-sm hover:bg-orange-50 transition-colors"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2 rounded-full bg-signal border border-signal text-ink hover:bg-bone hover:border-bone transition-all duration-300"
                 >
-                  <Linkedin className="w-4 h-4" />
-                  {t.contactSection.btnLinkedIn}
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                    {t.contactSection.btnLinkedIn}
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-ink text-bone inline-flex items-center justify-center">
+                    <Linkedin className="w-3.5 h-3.5" />
+                  </span>
                 </a>
 
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-page border border-border text-white font-medium text-sm hover:border-accent/50 hover:text-accent-light transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-ink border border-line-strong text-bone font-mono text-xs uppercase tracking-[0.12em] hover:bg-bone hover:text-ink hover:border-bone transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-3.5 h-3.5" />
                   {t.contactSection.btnEmail}
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-page border border-border text-text-muted font-mono text-xs hover:text-white hover:border-accent/40 transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink border border-line text-bone-dim font-mono text-xs uppercase tracking-[0.12em] hover:text-bone hover:border-line-strong transition-colors cursor-pointer"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-300">{t.contactSection.copiedLabel}</span>
+                      <Check className="w-3.5 h-3.5 text-signal" />
+                      <span className="text-bone">{t.contactSection.copiedLabel}</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-3.5 h-3.5" />
                       <span>{t.contactSection.btnCopyEmail}</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="pt-6 border-t border-border/70 text-center">
-                <p className="text-xs text-text-muted max-w-lg mx-auto leading-relaxed">
+              <div className="pt-6 border-t border-line text-center relative z-10">
+                <p className="text-xs text-smoke max-w-lg mx-auto leading-relaxed">
                   {t.contactSection.cvNote}
                 </p>
               </div>
@@ -351,31 +368,34 @@ function MainContent() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/30">
-        <div className="container py-12">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+      {/* Editorial Footer with Signature Display Watermark */}
+      <footer className="border-t border-line bg-ink-soft/40">
+        <div className="container py-14">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
             <div className="text-center md:text-left">
-              <div className="font-heading font-bold text-lg mb-1 text-white">
-                SANTIAGO A. JIMÉNEZ
-              </div>
-              <p className="text-text-muted text-sm">{t.footer.rights}</p>
-              <p className="text-xs font-mono text-zinc-500 mt-1">{t.footer.location}</p>
+              <p className="text-bone-dim text-sm">{t.footer.rights}</p>
+              <p className="label-mono text-smoke mt-1.5">{t.footer.location}</p>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.platform}
                   href={link.url}
                   target={link.platform === 'Email' ? undefined : '_blank'}
                   rel={link.platform === 'Email' ? undefined : 'noopener noreferrer'}
-                  className="text-text-muted hover:text-accent hover:scale-105 transition-all p-2.5 rounded-full border border-border/70 bg-card hover:border-accent/40"
+                  className="text-bone-dim hover:text-ink hover:bg-bone transition-all p-2.5 rounded-full border border-line-strong bg-ink"
                   aria-label={link.platform}
                 >
-                  <link.icon className="w-5 h-5" />
+                  <link.icon className="w-4 h-4" />
                 </a>
               ))}
+            </div>
+          </div>
+
+          <div className="border-t border-line pt-8 text-center md:text-left overflow-hidden">
+            <div className="display-heading text-4xl sm:text-6xl md:text-7xl text-bone/90 select-none">
+              SANTIAGO A. JIMÉNEZ<span className="text-signal">.</span>
             </div>
           </div>
         </div>

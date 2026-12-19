@@ -8,15 +8,17 @@ const EducationSection: React.FC = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="education" className="container py-20 border-t border-border/70">
+    <section id="education" className="container py-20 md:py-24 border-t border-line">
       <SectionFade>
         <div className="mb-12">
-          <span className="text-xs font-mono font-semibold tracking-wider uppercase text-accent mb-3 flex items-center gap-2">
-            <span className="w-7 h-[1px] bg-accent" />
-            {t.education.eyebrow}
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold font-heading text-white">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="label-mono text-signal">04</span>
+            <span className="w-8 h-px bg-line-strong" />
+            <span className="label-mono text-bone-dim">{t.education.eyebrow}</span>
+          </div>
+          <h2 className="display-heading text-4xl sm:text-5xl md:text-6xl text-bone">
             {t.education.title}
+            <span className="text-signal">.</span>
           </h2>
         </div>
       </SectionFade>
@@ -24,31 +26,31 @@ const EducationSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Degree & Languages */}
         <SectionFade delay={80} className="lg:col-span-1 flex flex-col gap-6">
-          <div className="bg-card border border-border rounded-2xl p-6 flex-1">
-            <div className="inline-flex p-2.5 rounded-xl bg-page border border-accent/30 text-accent mb-4">
-              <GraduationCap className="w-5 h-5" />
+          <div className="media-frame p-6 flex-1">
+            <div className="inline-flex p-2.5 rounded-full bg-ink border border-line-strong text-signal mb-4">
+              <GraduationCap className="w-4 h-4" />
             </div>
-            <h3 className="text-lg font-bold font-heading text-white mb-2">
+            <h3 className="font-display text-xl uppercase tracking-[0.01em] text-bone leading-snug mb-2">
               {t.education.degreeTitle}
             </h3>
-            <p className="text-sm text-text-muted">{t.education.degreeMeta}</p>
+            <p className="text-sm text-bone-dim">{t.education.degreeMeta}</p>
           </div>
 
-          <div className="bg-card border border-border rounded-2xl p-6">
+          <div className="media-frame p-6">
             <div className="flex items-center gap-2.5 mb-4">
-              <Languages className="w-5 h-5 text-accent" />
-              <h3 className="text-base font-bold font-heading text-white">
-                {t.education.langTitle}
-              </h3>
+              <Languages className="w-4 h-4 text-signal" />
+              <h3 className="label-mono text-bone">{t.education.langTitle}</h3>
             </div>
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {t.education.languages.map((lang) => (
                 <div
                   key={lang.name}
-                  className="flex flex-col gap-0.5 text-sm border-b border-border/50 pb-2.5 last:border-none last:pb-0"
+                  className="flex flex-col gap-0.5 text-sm border-b border-line pb-2.5 last:border-none last:pb-0"
                 >
-                  <span className="font-semibold text-zinc-200">{lang.name}</span>
-                  <span className="text-xs font-mono text-text-muted leading-snug">{lang.level}</span>
+                  <span className="font-semibold text-bone">{lang.name}</span>
+                  <span className="font-mono text-[11px] text-bone-dim leading-snug">
+                    {lang.level}
+                  </span>
                 </div>
               ))}
             </div>
@@ -56,25 +58,26 @@ const EducationSection: React.FC = () => {
         </SectionFade>
 
         {/* Certifications */}
-        <SectionFade delay={160} className="lg:col-span-2">
-          <div className="bg-card border border-border rounded-2xl p-6 md:p-8 h-full">
+        <SectionFade delay={150} className="lg:col-span-2">
+          <div className="media-frame p-6 md:p-8 h-full">
             <div className="flex items-center gap-2.5 mb-6">
-              <Award className="w-5 h-5 text-accent" />
-              <h3 className="text-lg font-bold font-heading text-white">
-                {t.education.certTitle}
-              </h3>
+              <Award className="w-4 h-4 text-signal" />
+              <h3 className="label-mono text-bone">{t.education.certTitle}</h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CERTIFICATIONS.map((cert) => (
+              {CERTIFICATIONS.map((cert, idx) => (
                 <div
                   key={cert.name}
-                  className="p-4 rounded-xl bg-page/80 border border-border hover:border-accent/35 transition-colors flex flex-col justify-between"
+                  className="p-5 rounded-[0.75rem] bg-ink border border-line hover:border-line-strong transition-colors flex flex-col justify-between"
                 >
-                  <div className="text-sm font-semibold text-white leading-snug mb-2">
-                    {cert.name}
+                  <div>
+                    <div className="label-mono text-smoke mb-2">0{idx + 1}</div>
+                    <div className="text-sm font-semibold text-bone leading-snug mb-3">
+                      {cert.name}
+                    </div>
                   </div>
-                  <div className="text-xs font-mono text-accent-light">{cert.issuer}</div>
+                  <div className="font-mono text-[11px] text-ice">{cert.issuer}</div>
                 </div>
               ))}
             </div>

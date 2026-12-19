@@ -36,11 +36,12 @@ const NavBar: React.FC = () => {
       <nav
         className={`fixed top-0 left-0 right-0 w-full z-[60] pointer-events-auto transition-all duration-300 ${
           isScrolled
-            ? 'bg-page/85 backdrop-blur-xl border-b border-border/80 py-2'
-            : 'bg-transparent py-3.5'
+            ? 'bg-ink/80 backdrop-blur-xl border-b border-line py-2.5'
+            : 'bg-transparent border-b border-transparent py-4'
         }`}
       >
-        <div className="container flex justify-between items-center h-14 gap-3">
+        <div className="container flex justify-between items-center h-14 gap-4">
+          {/* Editorial Brand Wordmark with Signal Period */}
           <a
             href="#top"
             onClick={(e) => {
@@ -48,56 +49,56 @@ const NavBar: React.FC = () => {
               setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-heading font-bold text-base sm:text-lg tracking-tight text-text-main flex items-center gap-2 uppercase shrink-0"
+            className="font-display text-xl sm:text-2xl tracking-[0.02em] text-bone uppercase flex items-baseline shrink-0"
           >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="sm:hidden">S.A.J</span>
             <span className="hidden sm:inline">SANTIAGO A. JIMÉNEZ</span>
+            <span className="text-signal ml-0.5">.</span>
           </a>
 
-          <div className="flex items-center gap-5 lg:gap-8">
-            <div className="hidden md:flex gap-6 lg:gap-7 items-center">
+          <div className="flex items-center gap-6 lg:gap-9">
+            <div className="hidden md:flex gap-7 items-center">
               <a
                 href="#work"
                 onClick={scrollToSection('work')}
-                className="text-sm font-medium text-text-muted hover:text-text-main transition-colors"
+                className="link-line label-mono text-bone-dim hover:text-bone transition-colors"
               >
                 {t.nav.work}
               </a>
               <a
                 href="#experience"
                 onClick={scrollToSection('experience')}
-                className="text-sm font-medium text-text-muted hover:text-text-main transition-colors"
+                className="link-line label-mono text-bone-dim hover:text-bone transition-colors"
               >
                 {t.nav.experience}
               </a>
               <a
                 href="#education"
                 onClick={scrollToSection('education')}
-                className="text-sm font-medium text-text-muted hover:text-text-main transition-colors"
+                className="link-line label-mono text-bone-dim hover:text-bone transition-colors"
               >
                 {t.nav.education}
               </a>
               <a
                 href="#about"
                 onClick={scrollToSection('about')}
-                className="text-sm font-medium text-text-muted hover:text-text-main transition-colors"
+                className="link-line label-mono text-bone-dim hover:text-bone transition-colors"
               >
                 {t.nav.about}
               </a>
               <a
                 href="#contact"
                 onClick={scrollToSection('contact')}
-                className="text-sm font-medium text-text-muted hover:text-text-main transition-colors"
+                className="link-line label-mono text-bone-dim hover:text-bone transition-colors"
               >
                 {t.nav.contact}
               </a>
             </div>
 
             <div className="flex items-center gap-2.5">
-              {/* 3-way Segmented Language Switcher */}
+              {/* Pill Language Switcher: Active = Bone/Ink (exact editorial treatment) */}
               <div
-                className="inline-flex items-center p-0.5 rounded-lg border border-border bg-card/80"
+                className="inline-flex items-center p-0.5 rounded-full border border-line bg-ink/40"
                 role="group"
                 aria-label="Language selector"
               >
@@ -108,10 +109,10 @@ const NavBar: React.FC = () => {
                       key={item.code}
                       type="button"
                       onClick={() => setLanguage(item.code)}
-                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-semibold cursor-pointer select-none transition-all ${
+                      className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] cursor-pointer select-none transition-all ${
                         active
-                          ? 'bg-accent text-page shadow-sm'
-                          : 'text-text-muted hover:text-white'
+                          ? 'bg-bone text-ink font-semibold'
+                          : 'text-bone-dim hover:text-bone'
                       }`}
                     >
                       {item.label}
@@ -122,11 +123,11 @@ const NavBar: React.FC = () => {
 
               <button
                 type="button"
-                className="md:hidden p-1.5 rounded-lg border border-border bg-card/60 text-text-main hover:border-accent/50 transition-colors"
+                className="md:hidden p-2 rounded-full border border-line-strong bg-ink-soft/70 text-bone hover:border-bone transition-colors"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle Menu"
               >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
           </div>
@@ -135,21 +136,41 @@ const NavBar: React.FC = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-page/98 backdrop-blur-xl pt-24 px-6 md:hidden">
-          <div className="flex flex-col gap-5 text-lg font-heading font-semibold">
-            <a href="#work" onClick={scrollToSection('work')} className="text-text-muted hover:text-accent py-1 border-b border-border/50">
+        <div className="fixed inset-0 z-50 bg-ink/98 backdrop-blur-xl pt-28 px-6 md:hidden">
+          <div className="flex flex-col gap-6">
+            <a
+              href="#work"
+              onClick={scrollToSection('work')}
+              className="font-display text-3xl uppercase text-bone hover:text-signal border-b border-line pb-3 transition-colors"
+            >
               {t.nav.work}
             </a>
-            <a href="#experience" onClick={scrollToSection('experience')} className="text-text-muted hover:text-accent py-1 border-b border-border/50">
+            <a
+              href="#experience"
+              onClick={scrollToSection('experience')}
+              className="font-display text-3xl uppercase text-bone hover:text-signal border-b border-line pb-3 transition-colors"
+            >
               {t.nav.experience}
             </a>
-            <a href="#education" onClick={scrollToSection('education')} className="text-text-muted hover:text-accent py-1 border-b border-border/50">
+            <a
+              href="#education"
+              onClick={scrollToSection('education')}
+              className="font-display text-3xl uppercase text-bone hover:text-signal border-b border-line pb-3 transition-colors"
+            >
               {t.nav.education}
             </a>
-            <a href="#about" onClick={scrollToSection('about')} className="text-text-muted hover:text-accent py-1 border-b border-border/50">
+            <a
+              href="#about"
+              onClick={scrollToSection('about')}
+              className="font-display text-3xl uppercase text-bone hover:text-signal border-b border-line pb-3 transition-colors"
+            >
               {t.nav.about}
             </a>
-            <a href="#contact" onClick={scrollToSection('contact')} className="text-text-muted hover:text-accent py-1">
+            <a
+              href="#contact"
+              onClick={scrollToSection('contact')}
+              className="font-display text-3xl uppercase text-bone hover:text-signal pb-3 transition-colors"
+            >
               {t.nav.contact}
             </a>
           </div>

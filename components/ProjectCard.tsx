@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles, BookOpen, Play } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Play } from 'lucide-react';
 import { Project } from '../types';
 import { useLanguage } from './LanguageContext';
 
@@ -26,26 +26,23 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
             else onSelect(project);
           }
         }}
-        className="group relative flex flex-col h-full rounded-2xl bg-gradient-to-b from-[#16161b] to-[#111115] border border-accent/35 hover:border-accent/70 transition-all duration-300 cursor-pointer overflow-hidden shadow-[0_0_50px_rgba(255,109,0,0.06)]"
+        className="group relative flex flex-col h-full media-frame hover:border-line-strong transition-all duration-300 cursor-pointer overflow-hidden"
       >
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-orange-300 to-white z-20" />
-
         {/* Custom Dark-Mode Cover Image */}
         {project.coverImage && (
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-page border-b border-border/70">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink border-b border-line">
             <img
               src={project.coverImage}
               alt={project.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#16161b] via-transparent to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-ink/35" />
 
             <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent text-page shadow-lg">
-                <Sparkles className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-signal text-ink">
                 {t.work.featuredBadge}
               </span>
-              <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-page/90 backdrop-blur-md border border-border text-accent-light">
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md border border-line text-bone">
                 {project.metricBadge}
               </span>
             </div>
@@ -53,20 +50,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
         )}
 
         <div className="p-6 md:p-7 flex flex-col flex-grow">
-          <div className="flex items-center gap-2 text-[11px] font-mono text-text-muted uppercase mb-2">
-            <Icon className="w-3.5 h-3.5 text-accent" />
+          <div className="flex items-center gap-2 label-mono text-smoke mb-2.5">
+            <Icon className="w-3.5 h-3.5 text-signal" />
             <span>
-              {project.category} • {project.year}
+              {project.category} / {project.year}
             </span>
           </div>
 
-          <h3 className="text-xl md:text-2xl font-bold font-heading text-white mb-1.5 group-hover:text-orange-100 transition-colors">
+          <h3 className="font-display text-2xl md:text-[1.75rem] uppercase tracking-[0.01em] text-bone leading-tight mb-2 group-hover:text-white transition-colors">
             {project.title}
           </h3>
-          <p className="text-xs sm:text-sm font-medium text-accent-light/90 mb-3">
-            {project.subtitle}
-          </p>
-          <p className="text-sm text-text-muted leading-relaxed mb-5 flex-grow">
+          <p className="text-xs sm:text-sm font-medium text-ice mb-3">{project.subtitle}</p>
+          <p className="text-sm text-bone/70 leading-[1.68] mb-5 flex-grow">
             {project.description}
           </p>
 
@@ -74,14 +69,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[11px] font-mono font-medium text-zinc-300 px-2.5 py-0.5 rounded-md bg-page/90 border border-border"
+                className="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim px-2.5 py-1 rounded-full bg-ink border border-line"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2.5 mt-auto pt-4 border-t border-border/60">
+          <div className="flex flex-wrap items-center gap-3 mt-auto pt-5 border-t border-line">
             {project.hasDemo && onOpenDemo && (
               <button
                 type="button"
@@ -89,9 +84,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
                   e.stopPropagation();
                   onOpenDemo();
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-page font-semibold text-xs sm:text-sm hover:bg-accent-light transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-current" />
+                <Play className="w-3.5 h-3.5 fill-current" />
                 {t.work.btnLiveDemo}
               </button>
             )}
@@ -103,14 +98,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
                 onSelect(project);
               }}
               className={`${
-                project.hasDemo ? 'px-4' : 'flex-1 px-4'
-              } inline-flex items-center justify-center gap-2 py-2.5 rounded-xl ${
                 project.hasDemo
-                  ? 'bg-page border border-border text-white hover:border-accent/50'
-                  : 'bg-white text-page font-semibold hover:bg-orange-50'
-              } font-medium text-xs sm:text-sm transition-colors cursor-pointer`}
+                  ? 'px-4 bg-ink border border-line-strong text-bone hover:border-bone'
+                  : 'flex-1 px-5 bg-bone text-ink hover:bg-signal hover:border-signal border border-bone'
+              } inline-flex items-center justify-center gap-2 py-2.5 rounded-full font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer`}
             >
-              <BookOpen className="w-4 h-4" />
+              <BookOpen className="w-3.5 h-3.5" />
               {t.work.btnCaseStudy}
             </button>
 
@@ -120,10 +113,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-page border border-border text-text-main text-xs sm:text-sm font-medium hover:border-accent/50 hover:text-accent-light transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-ink border border-line-strong text-bone font-mono text-[11px] uppercase tracking-[0.12em] hover:border-bone transition-colors"
               >
                 GitHub
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -143,16 +136,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
           onSelect(project);
         }
       }}
-      className="group relative flex flex-col h-full p-7 bg-card border border-border rounded-2xl transition-all duration-300 hover:border-accent/45 hover:bg-card-hover overflow-hidden cursor-pointer"
+      className="group relative flex flex-col h-full p-7 media-frame hover:border-line-strong hover:bg-ink-raised/70 transition-all duration-300 overflow-hidden cursor-pointer"
     >
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-orange-300 to-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
       <header className="flex justify-between items-start gap-3 mb-5">
-        <div className="p-2.5 rounded-xl bg-page border border-border text-text-muted group-hover:text-accent group-hover:border-accent/35 transition-all duration-300">
-          <Icon className="w-5 h-5" strokeWidth={2} />
+        <div className="p-2.5 rounded-full bg-ink border border-line text-bone-dim group-hover:text-signal group-hover:border-signal/50 transition-all duration-300">
+          <Icon className="w-4 h-4" strokeWidth={2} />
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-page border border-border text-accent-light">
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-full bg-ink border border-line text-ice">
             {project.metricBadge}
           </span>
           <a
@@ -161,18 +152,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             aria-label={`${project.title} GitHub`}
-            className="p-1.5 rounded-lg text-text-muted hover:text-white hover:bg-page border border-transparent hover:border-border transition-colors"
+            className="p-1.5 rounded-full text-bone-dim hover:text-ink hover:bg-bone border border-line transition-colors"
           >
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
       </header>
 
-      <h3 className="text-lg md:text-xl font-bold font-heading mb-1.5 text-white group-hover:text-orange-100 transition-colors">
+      <h3 className="font-display text-xl md:text-2xl uppercase tracking-[0.01em] mb-1.5 text-bone leading-tight">
         {project.title}
       </h3>
-      <p className="text-xs font-medium text-accent-light/85 mb-3">{project.subtitle}</p>
-      <p className="text-sm text-text-muted mb-6 leading-relaxed flex-grow">
+      <p className="text-xs font-medium text-ice/90 mb-3">{project.subtitle}</p>
+      <p className="text-sm text-bone/70 mb-6 leading-[1.65] flex-grow">
         {project.description}
       </p>
 
@@ -180,19 +171,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenDemo
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="text-[11px] font-mono font-medium text-text-muted px-2.5 py-0.5 rounded-md bg-page border border-border/60"
+            className="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim px-2.5 py-0.5 rounded-full bg-ink border border-line"
           >
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-zinc-300 group-hover:text-accent-light transition-colors mt-auto">
+      <div className="pt-4 border-t border-line flex items-center justify-between label-mono text-bone-dim group-hover:text-signal transition-colors mt-auto">
         <span className="inline-flex items-center gap-1.5">
           <BookOpen className="w-3.5 h-3.5" />
           {t.work.btnCaseStudy}
         </span>
-        <span className="font-mono text-text-muted">{project.year}</span>
+        <span className="text-smoke">{project.year}</span>
       </div>
     </article>
   );

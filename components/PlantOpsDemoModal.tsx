@@ -200,7 +200,6 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
     const oeePct = (weightedAvail / 100) * (weightedPerf / 100) * (qualPct / 100) * 100;
     const scrapRatePct = totalUnits > 0 ? (totalScrap / totalUnits) * 100 : 0;
 
-    // Group by machine for table
     const byMachineMap = new Map<
       string,
       {
@@ -260,7 +259,6 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
     };
   }, [filteredRows]);
 
-  // Compute shift comparison for Q&A
   const shiftSummary = useMemo(() => {
     return plantData.meta.shifts.map((shift) => {
       const sRows = plantData.by_machine_shift.filter((r) => r.shift === shift);
@@ -338,7 +336,6 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
       return;
     }
 
-    // Default: Root causes & Pareto summary
     if (language === 'pt') {
       setAnswer(
         `No modelo preditivo (Permutation Importance no conjunto out-of-time), os 2 principais fatores de risco são ${topDriver.label.pt} (${topDriver.importance_pct}%) e ${secondDriver.label.pt} (${secondDriver.importance_pct}%). No Pareto de paradas da planta, a maior perda de tempo vem de "${topPareto.downtime_reason}" (${topPareto.share_pct}% do total de paradas, ${topPareto.events} ocorrências). O OEE geral da planta está em ${plantData.overall.oee_pct}%.`
@@ -357,43 +354,47 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
   if (!isOpen) return null;
 
   const statusColor = (status: string) => {
-    if (status === 'CRITICAL') return 'text-red-300 bg-red-500/15 border-red-500/35';
+    if (status === 'CRITICAL') return 'text-signal bg-signal/15 border-signal/40';
     if (status === 'WATCH') return 'text-amber-300 bg-amber-500/15 border-amber-500/35';
-    return 'text-emerald-300 bg-emerald-500/15 border-emerald-500/35';
+    return 'text-ice bg-ice/10 border-ice/30';
   };
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md"
+      className="fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-5 bg-ink/88 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="plantops-demo-title"
     >
       <div
-        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#101014] border border-border shadow-2xl"
+        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto media-frame shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-20 bg-[#101014]/95 backdrop-blur-xl border-b border-border px-5 sm:px-7 py-4">
+        <div className="sticky top-0 z-20 bg-ink-soft/95 backdrop-blur-xl border-b border-line px-5 sm:px-7 py-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-accent-light bg-accent/10 border border-accent/25 px-2.5 py-0.5 rounded-full mb-1.5">
-                <Factory className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ice bg-ink border border-line px-3 py-0.5 rounded-full mb-2">
+                <Factory className="w-3 h-3 text-signal" />
                 {copy.badge}
               </div>
-              <h3 id="plantops-demo-title" className="text-lg sm:text-xl font-bold font-heading text-white">
+              <h3
+                id="plantops-demo-title"
+                className="font-display text-xl sm:text-2xl uppercase tracking-[0.01em] text-bone"
+              >
                 {copy.title}
+                <span className="text-signal">.</span>
               </h3>
-              <p className="text-xs text-text-muted mt-0.5">{copy.subtitle}</p>
+              <p className="text-xs text-bone-dim mt-0.5">{copy.subtitle}</p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
               aria-label={copy.close}
-              className="p-2 rounded-lg bg-card border border-border text-text-muted hover:text-white hover:border-accent/40 transition-colors shrink-0"
+              className="p-2 rounded-full bg-ink border border-line-strong text-bone hover:bg-bone hover:text-ink transition-colors shrink-0 cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
@@ -413,10 +414,10 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.1em] border transition-all cursor-pointer ${
                     active
-                      ? 'bg-accent text-page border-accent'
-                      : 'bg-card border-border text-text-muted hover:text-white'
+                      ? 'bg-bone text-ink border-bone font-semibold'
+                      : 'bg-ink border-line text-bone-dim hover:text-bone'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -427,18 +428,17 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
           </div>
         </div>
 
-        <div className="p-5 sm:p-7 space-y-6">
+        <div className="p-5 sm:p-7 space-y-6 bg-ink/40">
           {/* TAB 1: OEE & SCRAP (SQL) */}
           {activeTab === 'oee' && (
             <>
-              {/* Interactive Filters */}
-              <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-xl bg-card border border-border">
+              <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-[0.75rem] bg-ink border border-line">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono text-text-muted">{copy.lineFilter}</span>
+                  <span className="label-mono text-smoke">{copy.lineFilter}</span>
                   <select
                     value={selectedLine}
                     onChange={(e) => setSelectedLine(e.target.value)}
-                    className="bg-page border border-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-accent"
+                    className="bg-ink-soft border border-line-strong rounded-full px-3 py-1.5 text-xs text-bone focus:outline-none focus:border-ice"
                   >
                     <option value="ALL">{copy.allLines}</option>
                     {plantData.meta.lines.map((line) => (
@@ -450,11 +450,11 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono text-text-muted">{copy.shiftFilter}</span>
+                  <span className="label-mono text-smoke">{copy.shiftFilter}</span>
                   <select
                     value={selectedShift}
                     onChange={(e) => setSelectedShift(e.target.value)}
-                    className="bg-page border border-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-accent"
+                    className="bg-ink-soft border border-line-strong rounded-full px-3 py-1.5 text-xs text-bone focus:outline-none focus:border-ice"
                   >
                     <option value="ALL">{copy.allShifts}</option>
                     {plantData.meta.shifts.map((shift) => (
@@ -466,54 +466,56 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
               </div>
 
-              {/* 6 Live Filtered KPI Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                <div className="p-3.5 rounded-xl bg-accent/10 border border-accent/35">
-                  <div className="text-[11px] font-mono text-accent-light">{copy.kpiOee}</div>
-                  <div className="text-2xl font-bold font-heading text-white mt-1">
-                    {aggregated.oeePct}%
+                <div className="p-4 rounded-[0.75rem] bg-signal/12 border border-signal/40">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal">
+                    {copy.kpiOee}
                   </div>
+                  <div className="font-display text-3xl text-bone mt-1">{aggregated.oeePct}%</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-card border border-border">
-                  <div className="text-[11px] font-mono text-text-muted">{copy.kpiAvail}</div>
-                  <div className="text-2xl font-bold font-heading text-white mt-1">
-                    {aggregated.availPct}%
+                <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
+                    {copy.kpiAvail}
                   </div>
+                  <div className="font-display text-3xl text-bone mt-1">{aggregated.availPct}%</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-card border border-border">
-                  <div className="text-[11px] font-mono text-text-muted">{copy.kpiPerf}</div>
-                  <div className="text-2xl font-bold font-heading text-white mt-1">
-                    {aggregated.perfPct}%
+                <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
+                    {copy.kpiPerf}
                   </div>
+                  <div className="font-display text-3xl text-bone mt-1">{aggregated.perfPct}%</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-card border border-border">
-                  <div className="text-[11px] font-mono text-text-muted">{copy.kpiQual}</div>
-                  <div className="text-2xl font-bold font-heading text-emerald-300 mt-1">
-                    {aggregated.qualPct}%
+                <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
+                    {copy.kpiQual}
                   </div>
+                  <div className="font-display text-3xl text-ice mt-1">{aggregated.qualPct}%</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-card border border-border">
-                  <div className="text-[11px] font-mono text-text-muted">{copy.kpiScrap}</div>
-                  <div className="text-2xl font-bold font-heading text-amber-300 mt-1">
+                <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
+                    {copy.kpiScrap}
+                  </div>
+                  <div className="font-display text-3xl text-amber-300 mt-1">
                     {aggregated.scrapRatePct}%
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-card border border-border">
-                  <div className="text-[11px] font-mono text-text-muted">{copy.kpiLoss}</div>
-                  <div className="text-xl font-bold font-heading text-red-300 mt-1">
+                <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-smoke">
+                    {copy.kpiLoss}
+                  </div>
+                  <div className="font-display text-2xl text-signal mt-1">
                     US$ {aggregated.totalScrapCost.toLocaleString('en-US')}
                   </div>
                 </div>
               </div>
 
-              {/* Machine Breakdown Table */}
-              <div className="rounded-xl bg-card border border-border overflow-hidden">
-                <div className="px-4 py-3 border-b border-border text-xs font-mono uppercase tracking-wider text-accent-light">
+              <div className="rounded-[0.75rem] bg-ink border border-line overflow-hidden">
+                <div className="px-4 py-3 border-b border-line label-mono text-ice">
                   {copy.machineTableTitle}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-page/70 text-text-muted font-mono">
+                    <thead className="bg-ink-soft text-smoke font-mono uppercase text-[10px] tracking-[0.12em]">
                       <tr>
                         <th className="py-2.5 px-4">{copy.colMachine}</th>
                         <th className="py-2.5 px-4">{copy.colOee}</th>
@@ -523,22 +525,22 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                         <th className="py-2.5 px-4 text-right">{copy.colLoss}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/60">
+                    <tbody className="divide-y divide-line">
                       {aggregated.machines.map((m) => (
-                        <tr key={m.machine_id} className="hover:bg-card-hover/60">
+                        <tr key={m.machine_id} className="hover:bg-ink-raised/60">
                           <td className="py-2.5 px-4">
-                            <div className="font-semibold text-white">{m.machine_id}</div>
-                            <div className="text-[11px] text-text-muted">{m.machine_type}</div>
+                            <div className="font-semibold text-bone">{m.machine_id}</div>
+                            <div className="text-[11px] text-smoke">{m.machine_type}</div>
                           </td>
                           <td className="py-2.5 px-4">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-semibold text-white w-11">
+                              <span className="font-mono font-semibold text-bone w-11">
                                 {m.oee_pct}%
                               </span>
-                              <div className="w-20 h-1.5 rounded-full bg-page overflow-hidden">
+                              <div className="w-20 h-1.5 rounded-full bg-ink-soft overflow-hidden">
                                 <div
                                   className={`h-full rounded-full ${
-                                    m.oee_pct < 78 ? 'bg-amber-400' : 'bg-emerald-400'
+                                    m.oee_pct < 78 ? 'bg-signal' : 'bg-ice'
                                   }`}
                                   style={{ width: `${Math.min(100, m.oee_pct)}%` }}
                                 />
@@ -548,9 +550,9 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                           <td className="py-2.5 px-4 font-mono text-amber-300">
                             {m.scrap_rate_pct}%
                           </td>
-                          <td className="py-2.5 px-4 font-mono text-zinc-300">{m.stops}</td>
-                          <td className="py-2.5 px-4 font-mono text-zinc-300">{m.mttr_min}m</td>
-                          <td className="py-2.5 px-4 font-mono text-right text-zinc-200">
+                          <td className="py-2.5 px-4 font-mono text-bone-dim">{m.stops}</td>
+                          <td className="py-2.5 px-4 font-mono text-bone-dim">{m.mttr_min}m</td>
+                          <td className="py-2.5 px-4 font-mono text-right text-bone">
                             US$ {Math.round(m.scrap_cost).toLocaleString('en-US')}
                           </td>
                         </tr>
@@ -560,24 +562,23 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
               </div>
 
-              {/* Downtime Pareto */}
-              <div className="rounded-xl bg-card border border-border p-4 sm:p-5">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-4">
-                  <Clock className="w-4 h-4" />
+              <div className="rounded-[0.75rem] bg-ink border border-line p-5">
+                <div className="flex items-center gap-2 label-mono text-ice mb-4">
+                  <Clock className="w-3.5 h-3.5 text-signal" />
                   {copy.paretoTitle}
                 </div>
                 <div className="space-y-3">
                   {plantData.pareto.map((item) => (
                     <div key={item.downtime_reason}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-zinc-200 font-medium">{item.downtime_reason}</span>
-                        <span className="font-mono text-text-muted">
+                        <span className="text-bone font-medium">{item.downtime_reason}</span>
+                        <span className="font-mono text-bone-dim">
                           {item.share_pct}% ({Math.round(item.total_min / 60)}h • {item.events}x)
                         </span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-page overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-ink-soft overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-accent to-orange-300"
+                          className="h-full rounded-full bg-signal"
                           style={{ width: `${item.share_pct}%` }}
                         />
                       </div>
@@ -591,28 +592,27 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
           {/* TAB 2: PREDICTIVE ML & MACHINE RISK RADAR */}
           {activeTab === 'ml' && (
             <>
-              {/* ROI Banner + Benchmark Table */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col justify-between">
+                <div className="p-5 rounded-[0.75rem] bg-ice/[0.07] border border-ice/30 flex flex-col justify-between">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 mb-2">
-                      <DollarSign className="w-4 h-4" />
+                    <div className="inline-flex items-center gap-1.5 label-mono text-ice mb-2">
+                      <DollarSign className="w-3.5 h-3.5 text-signal" />
                       {copy.mlRoiLabel}
                     </div>
-                    <div className="text-3xl font-bold font-heading text-white">
+                    <div className="font-display text-4xl text-bone">
                       US$ {plantData.ml.est_annual_savings_usd.toLocaleString('en-US')}/yr
                     </div>
                   </div>
-                  <p className="text-xs text-zinc-300 mt-3 leading-relaxed">{copy.mlRoiSub}</p>
+                  <p className="text-xs text-bone-dim mt-3 leading-relaxed">{copy.mlRoiSub}</p>
                 </div>
 
-                <div className="lg:col-span-2 rounded-xl bg-card border border-border overflow-hidden">
-                  <div className="px-4 py-3 border-b border-border text-xs font-mono uppercase tracking-wider text-accent-light">
+                <div className="lg:col-span-2 rounded-[0.75rem] bg-ink border border-line overflow-hidden">
+                  <div className="px-4 py-3 border-b border-line label-mono text-ice">
                     {copy.mlBenchTitle}
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-page/70 text-text-muted font-mono">
+                      <thead className="bg-ink-soft text-smoke font-mono uppercase text-[10px] tracking-[0.12em]">
                         <tr>
                           <th className="py-2.5 px-4">Model</th>
                           <th className="py-2.5 px-3">ROC-AUC</th>
@@ -622,24 +622,24 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                           <th className="py-2.5 px-3">F1</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border/60 font-mono">
+                      <tbody className="divide-y divide-line font-mono">
                         {plantData.ml.benchmarks.map((b) => {
                           const isBest = b.model === plantData.ml.best_model;
                           return (
                             <tr
                               key={b.model}
-                              className={isBest ? 'bg-accent/10 text-white' : 'text-zinc-300'}
+                              className={isBest ? 'bg-signal/12 text-bone' : 'text-bone-dim'}
                             >
-                              <td className="py-2.5 px-4 font-sans font-semibold">
+                              <td className="py-2.5 px-4 font-body font-semibold">
                                 {b.model}
                                 {isBest && (
-                                  <span className="ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-accent text-page">
+                                  <span className="ml-2 text-[9px] font-mono px-2 py-0.5 rounded-full bg-signal text-ink font-semibold">
                                     BEST
                                   </span>
                                 )}
                               </td>
                               <td className="py-2.5 px-3">{b.roc_auc.toFixed(3)}</td>
-                              <td className="py-2.5 px-3 text-accent-light font-semibold">
+                              <td className="py-2.5 px-3 text-signal font-semibold">
                                 {b.pr_auc.toFixed(3)}
                               </td>
                               <td className="py-2.5 px-3">{b.recall.toFixed(3)}</td>
@@ -654,24 +654,23 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
               </div>
 
-              {/* Root-Cause Permutation Importance */}
-              <div className="rounded-xl bg-card border border-border p-5">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-4">
-                  <Activity className="w-4 h-4" />
+              <div className="rounded-[0.75rem] bg-ink border border-line p-5">
+                <div className="flex items-center gap-2 label-mono text-ice mb-4">
+                  <Activity className="w-3.5 h-3.5 text-signal" />
                   {copy.driversTitle}
                 </div>
                 <div className="space-y-3">
                   {plantData.ml.feature_importance.slice(0, 6).map((fi) => (
                     <div key={fi.feature}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-zinc-200 font-medium">{fi.label[language]}</span>
-                        <span className="font-mono text-accent-light font-semibold">
+                        <span className="text-bone font-medium">{fi.label[language]}</span>
+                        <span className="font-mono text-signal font-semibold">
                           {fi.importance_pct}%
                         </span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-page overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-ink-soft overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-accent via-orange-400 to-amber-200"
+                          className="h-full rounded-full bg-gradient-to-r from-signal to-bone"
                           style={{ width: `${Math.max(3, fi.importance_pct * 2)}%` }}
                         />
                       </div>
@@ -680,24 +679,23 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                 </div>
               </div>
 
-              {/* 7-Day Machine Risk Radar */}
               <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-accent-light mb-3">
-                  {copy.radarTitle}
-                </div>
+                <div className="label-mono text-ice mb-3">{copy.radarTitle}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {plantData.ml.machine_radar.map((m) => (
                     <div
                       key={m.machine_id}
-                      className="p-4 rounded-xl bg-card border border-border flex flex-col justify-between"
+                      className="p-4 rounded-[0.75rem] bg-ink border border-line flex flex-col justify-between"
                     >
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <div>
-                          <div className="font-bold text-white text-sm">{m.machine_id}</div>
-                          <div className="text-[11px] text-text-muted">{m.machine_type}</div>
+                          <div className="font-display text-lg uppercase text-bone">
+                            {m.machine_id}
+                          </div>
+                          <div className="text-[11px] text-smoke">{m.machine_type}</div>
                         </div>
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${statusColor(
+                          className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border ${statusColor(
                             m.status
                           )}`}
                         >
@@ -711,22 +709,18 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                       </div>
 
                       <div className="flex items-baseline gap-2 mb-2">
-                        <span className="text-2xl font-bold font-heading text-white">
-                          {m.avg_risk_pct}%
-                        </span>
-                        <span className="text-[11px] font-mono text-text-muted">
+                        <span className="font-display text-3xl text-bone">{m.avg_risk_pct}%</span>
+                        <span className="font-mono text-[11px] text-smoke">
                           peak {m.peak_risk_pct}%
                         </span>
                       </div>
 
-                      <div className="text-xs text-text-muted border-t border-border/60 pt-2.5 space-y-1">
+                      <div className="text-xs text-bone-dim border-t border-line pt-2.5 space-y-1">
                         <div>
-                          <span className="text-zinc-400">{copy.driverLabel}</span>{' '}
-                          <span className="text-zinc-200 font-medium">
-                            {m.top_driver[language]}
-                          </span>
+                          <span className="text-smoke">{copy.driverLabel}</span>{' '}
+                          <span className="text-bone font-medium">{m.top_driver[language]}</span>
                         </div>
-                        <div className="font-mono text-[11px] text-zinc-400">
+                        <div className="font-mono text-[10px] text-smoke">
                           Vib: {m.avg_vibration} mm/s • PM: {m.hours_since_pm}h • Scrap:{' '}
                           {m.scrap_rate_pct}%
                         </div>
@@ -741,9 +735,9 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
           {/* TAB 3: PLANT AI INSIGHTS Q&A */}
           {activeTab === 'assistant' && (
             <div className="space-y-4">
-              <div className="p-5 rounded-xl bg-card border border-border">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-3">
-                  <Sparkles className="w-4 h-4" />
+              <div className="p-5 rounded-[0.75rem] bg-ink border border-line">
+                <div className="flex items-center gap-2 label-mono text-ice mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-signal" />
                   {copy.assistantTitle}
                 </div>
 
@@ -756,7 +750,7 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                         setQuestion(qq);
                         answerQuestion(qq);
                       }}
-                      className="text-left text-xs px-3 py-2 rounded-lg bg-page border border-border hover:border-accent/50 text-zinc-200 hover:text-accent-light transition-colors cursor-pointer"
+                      className="text-left text-xs px-3.5 py-2 rounded-full bg-ink-soft border border-line hover:border-signal/60 text-bone-dim hover:text-bone transition-colors cursor-pointer"
                     >
                       {qq}
                     </button>
@@ -775,20 +769,20 @@ const PlantOpsDemoModal: React.FC<PlantOpsDemoModalProps> = ({ isOpen, onClose }
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
                     placeholder={copy.assistantPlaceholder}
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-page border border-border text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-accent"
+                    className="flex-1 px-4 py-2.5 rounded-full bg-ink-soft border border-line-strong text-sm text-bone placeholder:text-smoke focus:outline-none focus:border-ice"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-page font-semibold text-sm hover:bg-accent-light transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-xs font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-3.5 h-3.5" />
                     {copy.askBtn}
                   </button>
                 </form>
               </div>
 
               {answer && (
-                <div className="p-5 rounded-xl bg-accent/10 border border-accent/30 text-sm text-zinc-100 leading-relaxed">
+                <div className="p-5 rounded-[0.75rem] bg-signal/10 border border-signal/35 text-sm text-bone leading-[1.7]">
                   {answer}
                 </div>
               )}

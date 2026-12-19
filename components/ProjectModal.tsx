@@ -32,33 +32,31 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
 
   return (
     <div
-      className="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
     >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#131317] border border-border shadow-2xl"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto media-frame shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-orange-300 to-white rounded-t-2xl z-10" />
-
         {project.coverImage && (
-          <div className="relative h-44 sm:h-52 w-full overflow-hidden border-b border-border/70">
+          <div className="relative h-44 sm:h-52 w-full overflow-hidden border-b border-line">
             <img
               src={project.coverImage}
               alt={project.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#131317] via-transparent to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-ink/40" />
             <button
               type="button"
               onClick={onClose}
               aria-label={t.work.modalClose}
-              className="absolute top-4 right-4 p-2 rounded-lg bg-page/85 backdrop-blur-md border border-border text-text-muted hover:text-white hover:border-accent/40 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full bg-ink/85 backdrop-blur-md border border-line-strong text-bone hover:bg-bone hover:text-ink transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}
@@ -66,22 +64,25 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4 mb-6">
             <div className="flex items-start gap-3.5">
-              <div className="p-3 rounded-xl bg-page border border-accent/30 text-accent shrink-0">
-                <Icon className="w-6 h-6" />
+              <div className="p-2.5 rounded-full bg-ink border border-line-strong text-signal shrink-0">
+                <Icon className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-accent-light bg-accent/10 border border-accent/25 px-2.5 py-0.5 rounded-full">
-                    {project.category} • {project.year}
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-bone-dim bg-ink border border-line px-2.5 py-0.5 rounded-full">
+                    {project.category} / {project.year}
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ice bg-ice/10 border border-ice/25 px-2.5 py-0.5 rounded-full">
                     {project.metricBadge}
                   </span>
                 </div>
-                <h3 id="modal-project-title" className="text-xl sm:text-2xl font-bold font-heading text-white">
+                <h3
+                  id="modal-project-title"
+                  className="font-display text-2xl sm:text-3xl uppercase tracking-[0.01em] text-bone leading-tight"
+                >
                   {project.title}
                 </h3>
-                <p className="text-sm text-text-muted mt-0.5">{project.subtitle}</p>
+                <p className="text-sm text-bone-dim mt-1">{project.subtitle}</p>
               </div>
             </div>
 
@@ -90,55 +91,55 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
                 type="button"
                 onClick={onClose}
                 aria-label={t.work.modalClose}
-                className="p-2 rounded-lg bg-page border border-border text-text-muted hover:text-white hover:border-accent/40 transition-colors shrink-0 cursor-pointer"
+                className="p-2 rounded-full bg-ink border border-line-strong text-bone hover:bg-bone hover:text-ink transition-colors shrink-0 cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
           <div className="space-y-4 mb-6">
-            <div className="p-4 rounded-xl bg-page/75 border border-border/80">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-2">
-                <Target className="w-4 h-4" />
+            <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+              <div className="flex items-center gap-2 label-mono text-signal mb-2">
+                <Target className="w-3.5 h-3.5" />
                 {t.work.modalProblem}
               </div>
-              <p className="text-sm text-zinc-300 leading-relaxed">{project.problem}</p>
+              <p className="text-sm text-bone/80 leading-[1.68]">{project.problem}</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-page/75 border border-border/80">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-light mb-2">
-                <Cpu className="w-4 h-4" />
+            <div className="p-4 rounded-[0.75rem] bg-ink border border-line">
+              <div className="flex items-center gap-2 label-mono text-ice mb-2">
+                <Cpu className="w-3.5 h-3.5" />
                 {t.work.modalApproach}
               </div>
-              <p className="text-sm text-zinc-300 leading-relaxed">{project.approach}</p>
+              <p className="text-sm text-bone/80 leading-[1.68]">{project.approach}</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/25">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300 mb-2">
-                <CheckCircle2 className="w-4 h-4" />
+            <div className="p-4 rounded-[0.75rem] bg-ice/[0.06] border border-ice/25">
+              <div className="flex items-center gap-2 label-mono text-bone mb-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-signal" />
                 {t.work.modalImpact}
               </div>
-              <p className="text-sm text-zinc-200 leading-relaxed">{project.impact}</p>
+              <p className="text-sm text-bone leading-[1.68]">{project.impact}</p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-7">
+          <div className="flex flex-wrap gap-1.5 mb-7">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-mono text-zinc-300 px-2.5 py-1 rounded-md bg-page border border-border"
+                className="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim px-2.5 py-1 rounded-full bg-ink border border-line"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-border/70">
+          <div className="flex flex-col sm:flex-row justify-end gap-3 pt-5 border-t border-line">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl bg-page border border-border text-text-muted text-sm font-medium hover:text-white transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-ink border border-line-strong text-bone-dim font-mono text-[11px] uppercase tracking-[0.12em] hover:text-bone hover:border-bone transition-colors cursor-pointer"
             >
               {t.work.modalClose}
             </button>
@@ -150,9 +151,9 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
                   onClose();
                   onOpenDemo();
                 }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-accent text-page font-semibold text-sm hover:bg-accent-light transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-signal border border-signal text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-bone hover:border-bone transition-colors cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-current" />
+                <Play className="w-3.5 h-3.5 fill-current" />
                 {t.work.btnLiveDemo}
               </button>
             )}
@@ -161,10 +162,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenDem
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white text-page font-semibold text-sm hover:bg-orange-50 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-bone text-ink font-mono text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-signal transition-colors"
             >
               {t.work.modalOpenRepo}
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

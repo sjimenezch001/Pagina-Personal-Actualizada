@@ -9,17 +9,17 @@
       content="Portfólio de Santiago A. Jiménez — Analista de Dados, Business Intelligence, Ciência de Dados e Engenharia de Produção (Lean, Processos e ML) em Joinville, SC."
     />
 
-    <!-- Favicon: S.A.J Logo Style -->
+    <!-- Favicon: Editorial S.A.J. Obsidian / Bone / Signal -->
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><rect width=%22512%22 height=%22512%22 fill=%22%2318181b%22/><rect x=%2232%22 y=%2232%22 width=%22448%22 height=%22448%22 rx=%2232%22 fill=%22none%22 stroke=%22%23FF6D00%22 stroke-width=%2248%22/><text x=%2250%25%22 y=%2257%25%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%22220%22 text-anchor=%22middle%22 fill=%22%23e4e4e7%22>S.A.J</text></svg>"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><rect width=%22512%22 height=%22512%22 fill=%22%2308090a%22/><rect x=%2228%22 y=%2228%22 width=%22456%22 height=%22456%22 rx=%2228%22 fill=%22none%22 stroke=%22%23f0ede6%22 stroke-opacity=%220.28%22 stroke-width=%2220%22/><text x=%2247%25%22 y=%2260%25%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%22205%22 text-anchor=%22middle%22 fill=%22%23f0ede6%22>S.A.J</text><circle cx=%22415%22 cy=%22298%22 r=%2222%22 fill=%22%23ff5a2d%22/></svg>"
     />
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Fjalla One (Display) + Manrope (Body) + IBM Plex Mono (Technical Labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -30,28 +30,28 @@
         theme: {
           extend: {
             colors: {
-              page: '#09090b',
-              card: '#121215',
-              'card-hover': '#1b1b20',
-              border: '#27272a',
-              accent: '#FF6D00',
-              'accent-light': '#FF9E40',
-              'accent-dark': '#E65100',
-              'accent-glow': 'rgba(255, 109, 0, 0.15)',
-              'text-main': '#FAFAFA',
-              'text-muted': '#a1a1aa',
+              ink: '#08090a',
+              'ink-soft': '#101113',
+              'ink-raised': '#16181a',
+              bone: '#f0ede6',
+              'bone-dim': '#b8b3a9',
+              smoke: '#85817a',
+              line: 'rgba(240, 237, 230, 0.16)',
+              'line-strong': 'rgba(240, 237, 230, 0.28)',
+              signal: '#ff5a2d',
+              ice: '#c6d6e2',
             },
             fontFamily: {
-              heading: ['"Space Grotesk"', 'sans-serif'],
-              body: ['"Inter"', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'monospace'],
+              display: ['"Fjalla One"', '"Arial Narrow"', 'sans-serif'],
+              body: ['"Manrope"', '"Helvetica Neue"', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'monospace'],
             },
             container: {
               center: true,
-              padding: '20px',
+              padding: '22px',
               screens: {
-                lg: '1040px',
-                xl: '1180px',
+                lg: '1060px',
+                xl: '1200px',
               },
             },
           },
@@ -59,28 +59,112 @@
       };
     </script>
     <style>
+      :root {
+        --color-ink: #08090a;
+        --color-ink-soft: #101113;
+        --color-ink-raised: #16181a;
+        --color-bone: #f0ede6;
+        --color-bone-dim: #b8b3a9;
+        --color-smoke: #85817a;
+        --color-line: rgba(240, 237, 230, 0.16);
+        --color-line-strong: rgba(240, 237, 230, 0.28);
+        --color-signal: #ff5a2d;
+        --color-ice: #c6d6e2;
+        color-scheme: dark;
+      }
+
+      html {
+        background-color: var(--color-ink);
+      }
+
       body {
-        background-color: #09090b;
-        color: #f4f4f5;
-        font-feature-settings: 'cv11', 'ss01';
+        background:
+          radial-gradient(circle at 50% -28%, rgba(31, 34, 37, 0.8), transparent 48rem),
+          var(--color-ink);
+        color: var(--color-bone);
+        font-family: 'Manrope', 'Helvetica Neue', sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis-weight: none;
       }
-      .bg-grid-subtle {
-        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        background-size: 48px 48px;
+
+      .display-heading {
+        font-family: 'Fjalla One', 'Arial Narrow', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 0.96;
       }
+
+      .text-outline {
+        color: transparent;
+        -webkit-text-stroke: 1.1px rgba(240, 237, 230, 0.48);
+      }
+
+      .label-mono {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.6875rem;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        line-height: 1.4;
+      }
+
+      .link-line {
+        position: relative;
+      }
+      .link-line::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .link-line:hover::after,
+      .link-line:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .media-frame {
+        border: 1px solid var(--color-line);
+        background-color: var(--color-ink-soft);
+        border-radius: 0.9rem;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+
+      .hero-glow-ice {
+        background: radial-gradient(circle, rgba(198, 214, 226, 0.09) 0%, transparent 62%);
+      }
+
+      .surface-grid {
+        background-image:
+          linear-gradient(to right, rgba(240, 237, 230, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(240, 237, 230, 0.025) 1px, transparent 1px);
+        background-size: 112px 112px;
+      }
+
+      :focus-visible {
+        outline: 1px solid var(--color-ice);
+        outline-offset: 4px;
+      }
+
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 7px;
       }
       ::-webkit-scrollbar-track {
-        background: #09090b;
+        background: #08090a;
       }
       ::-webkit-scrollbar-thumb {
-        background: #3f3f46;
-        border-radius: 4px;
+        background: rgba(240, 237, 230, 0.22);
+        border-radius: 999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #FF6D00;
+        background: #ff5a2d;
       }
     </style>
   </head>
