@@ -56,7 +56,7 @@ export const SKILL_PILLARS: Record<Language, SkillPillar[]> = {
     },
     {
       title: 'Engenharia de Produção & Processos',
-      subtitle: '7 anos em manufatura de plásticos, redução de perdas e qualidade',
+      subtitle: '9 anos em manufatura de plásticos, manutenção, redução de perdas e qualidade',
       icon: Factory,
       items: [
         'Lean Manufacturing',
@@ -92,7 +92,7 @@ export const SKILL_PILLARS: Record<Language, SkillPillar[]> = {
     },
     {
       title: 'Industrial Engineering & Quality',
-      subtitle: '7 years in plastics manufacturing, waste reduction, and ISO 9001',
+      subtitle: '9 years in plastics manufacturing, maintenance, waste reduction, and ISO 9001',
       icon: Factory,
       items: [
         'Lean Manufacturing',
@@ -128,7 +128,7 @@ export const SKILL_PILLARS: Record<Language, SkillPillar[]> = {
     },
     {
       title: 'Ingeniería Industrial y Calidad',
-      subtitle: '7 años en manufactura de plásticos, reducción de desperdicios e ISO 9001',
+      subtitle: '9 años en manufactura de plásticos, mantenimiento, reducción de desperdicios e ISO 9001',
       icon: Factory,
       items: [
         'Lean Manufacturing',
@@ -194,6 +194,16 @@ export const EXPERIENCE: Record<Language, ExperienceItem[]> = {
         'Monitorei indicadores de processo e riscos operacionais em planta industrial, apoiando melhorias operacionais e utilizando SAP ERP para gestão de materiais e ordens.',
       ],
     },
+    {
+      company: 'Plásticos Panamericanos PLAPASA S.A.',
+      location: 'Guayaquil, Equador',
+      role: 'Técnico Elétrico e Eletrônico',
+      period: '01/2013 – 12/2014',
+      highlight: 'Manutenção & Instrumentação',
+      bullets: [
+        'Realizei manutenção elétrica e eletrônica preventiva e corretiva em equipamentos de planta industrial de plásticos, reparo e soldagem de componentes em placas eletrônicas e medições com instrumentação industrial.',
+      ],
+    },
   ],
   en: [
     {
@@ -242,6 +252,16 @@ export const EXPERIENCE: Record<Language, ExperienceItem[]> = {
         'Monitored plant KPIs and operational risks, supported continuous improvements, and used SAP ERP for materials and order management.',
       ],
     },
+    {
+      company: 'Plásticos Panamericanos PLAPASA S.A.',
+      location: 'Guayaquil, Ecuador',
+      role: 'Electrical & Electronics Technician',
+      period: 'Jan 2013 – Dec 2014',
+      highlight: 'Maintenance & Instrumentation',
+      bullets: [
+        'Performed preventive and corrective electrical and electronic maintenance on plastics plant equipment, circuit board component repair/soldering, and measurements using industrial instrumentation.',
+      ],
+    },
   ],
   es: [
     {
@@ -288,6 +308,16 @@ export const EXPERIENCE: Record<Language, ExperienceItem[]> = {
       highlight: 'KPIs de planta y SAP ERP',
       bullets: [
         'Monitoreé indicadores y riesgos operacionales, apoyando mejoras en planta y utilizando SAP ERP para la gestión de materiales y órdenes.',
+      ],
+    },
+    {
+      company: 'Plásticos Panamericanos PLAPASA S.A.',
+      location: 'Guayaquil, Ecuador',
+      role: 'Técnico Eléctrico y Electrónico',
+      period: '01/2013 – 12/2014',
+      highlight: 'Mantenimiento e Instrumentación',
+      bullets: [
+        'Ejecuté mantenimiento eléctrico y electrónico preventivo/correctivo en planta de plásticos, reparación y soldadura de componentes en placas electrónicas y mediciones con instrumentación industrial.',
       ],
     },
   ],
@@ -676,6 +706,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       title: 'Formação, Certificações & Idiomas',
       degreeTitle: 'Engenharia Industrial (equivalente a Engenharia de Produção)',
       degreeMeta: 'Universidad de Guayaquil, Equador • Concluído em 2017',
+      techDegreeTitle: 'Ensino Médio Técnico em Eletrotécnica e Eletrônica',
+      techDegreeMeta: 'Centro Técnico "La Salle", Equador • Concluído em 2009',
       certTitle: 'Certificações em Dados & BI',
       langTitle: 'Idiomas',
       languages: [
@@ -687,13 +719,13 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     about: {
       eyebrow: 'Visão',
       title: 'Engenharia de sistemas aplicada a dados',
-      p1: 'Acredito que ciência de dados e BI só geram valor real quando resolvem gargalos concretos da operação. Meus 7 anos na indústria de plásticos me ensinaram a olhar o sistema inteiro por trás dos números — processo, custo, qualidade e pessoas.',
+      p1: 'Acredito que ciência de dados e BI só geram valor real quando resolvem gargalos concretos da operação. Meus 9 anos na indústria de plásticos (da manutenção elétrica/eletrônica à engenharia de processos) me ensinaram a olhar o sistema inteiro por trás dos números — processo, custo, qualidade e pessoas.',
       p2Start: 'Além do código e dos indicadores, cultivo a criatividade',
       p2Bold: 'escrevendo ficção científica',
       p2End: ' e explorando novas culturas. Isso traz clareza narrativa para meus dashboards e apresentações: cada número conta uma história, e meu trabalho é torná-la acionável.',
       pillarCardTitle: 'Diferencial Híbrido',
       pillarLeftTitle: 'Chão de Fábrica & Processos',
-      pillarLeftItems: ['7 anos em manufatura de plásticos', 'Lean, PDCA, 5S, Kanban & RCA', 'ISO 9001, custos e SAP ERP'],
+      pillarLeftItems: ['9 anos em manufatura de plásticos', 'Lean, PDCA, 5S, Kanban & RCA', 'ISO 9001, manutenção e SAP ERP'],
       pillarRightTitle: 'Dados, BI & Machine Learning',
       pillarRightItems: ['Python, SQL, Power BI & DAX', 'ETL, automação & controle de qualidade', 'Modelagem preditiva & estatística'],
       pillarResultLabel: 'Resultado prático',
@@ -779,6 +811,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       title: 'Education, Certifications & Languages',
       degreeTitle: 'B.S. in Industrial Engineering',
       degreeMeta: 'Universidad de Guayaquil, Ecuador • Graduated 2017',
+      techDegreeTitle: 'Industrial Technician in Electricity & Electronics',
+      techDegreeMeta: 'Centro Técnico "La Salle", Ecuador • Graduated 2009',
       certTitle: 'Data & BI Certifications',
       langTitle: 'Languages',
       languages: [
@@ -790,13 +824,13 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     about: {
       eyebrow: 'Perspective',
       title: 'Systems engineering applied to data',
-      p1: "I believe data science and BI only matter when they solve real operational bottlenecks. Seven years in plastics manufacturing trained me to see the complete system behind every dataset—processes, costs, quality, and people.",
+      p1: "I believe data science and BI only matter when they solve real operational bottlenecks. Nine years in plastics manufacturing—from electrical/electronics maintenance to process engineering—trained me to see the complete system behind every dataset: processes, costs, quality, and people.",
       p2Start: 'Beyond code and KPIs, I sharpen creative clarity by',
       p2Bold: 'writing science fiction',
       p2End: ' and exploring new cultures. That narrative mindset shapes my dashboards and executive reports: every number tells a story, and I make sure it drives action.',
       pillarCardTitle: 'Hybrid Advantage',
       pillarLeftTitle: 'Operations & Process Eng.',
-      pillarLeftItems: ['7 years in plastics manufacturing', 'Lean, PDCA, 5S, Kanban & RCA', 'ISO 9001, cost analysis & SAP ERP'],
+      pillarLeftItems: ['9 years in plastics manufacturing', 'Lean, PDCA, 5S, Kanban & RCA', 'ISO 9001, maintenance & SAP ERP'],
       pillarRightTitle: 'Data, BI & Machine Learning',
       pillarRightItems: ['Python, SQL, Power BI & DAX', 'ETL, automation & data quality', 'Predictive modeling & statistics'],
       pillarResultLabel: 'Practical Outcome',
@@ -882,6 +916,8 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       title: 'Formación, Certificaciones e Idiomas',
       degreeTitle: 'Ingeniería Industrial (equivalente a Engenharia de Produção)',
       degreeMeta: 'Universidad de Guayaquil, Ecuador • Graduado en 2017',
+      techDegreeTitle: 'Técnico Industrial en Electricidad y Electrónica',
+      techDegreeMeta: 'Centro Técnico "La Salle", Ecuador • Graduado en 2009',
       certTitle: 'Certificaciones en Datos y BI',
       langTitle: 'Idiomas',
       languages: [
@@ -893,13 +929,13 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     about: {
       eyebrow: 'Filosofía',
       title: 'Ingeniería de sistemas aplicada a los datos',
-      p1: 'Creo que la ciencia de datos y el BI solo generan valor cuando resuelven cuellos de botella reales de la operación. Mis 7 años en manufactura plástica me enseñaron a ver el sistema completo detrás de cada métrica: proceso, costos, calidad y personas.',
+      p1: 'Creo que la ciencia de datos y el BI solo generan valor cuando resuelven cuellos de botella reales de la operación. Mis 9 años en manufactura plástica (desde mantenimiento eléctrico/electrónico hasta ingeniería de procesos) me enseñaron a ver el sistema completo detrás de cada métrica: proceso, costos, calidad y personas.',
       p2Start: 'Más allá del código y los KPIs, entreno la claridad creativa',
       p2Bold: 'escribiendo ciencia ficción',
       p2End: ' y explorando nuevas culturas. Ese enfoque narrativo se refleja en mis dashboards y reportes: cada número cuenta una historia y mi trabajo es hacerla accionable.',
       pillarCardTitle: 'Ventaja Híbrida',
       pillarLeftTitle: 'Planta y Procesos',
-      pillarLeftItems: ['7 años en manufactura de plásticos', 'Lean, PDCA, 5S, Kanban y RCA', 'ISO 9001, costos y SAP ERP'],
+      pillarLeftItems: ['9 años en manufactura de plásticos', 'Lean, PDCA, 5S, Kanban y RCA', 'ISO 9001, mantenimiento y SAP ERP'],
       pillarRightTitle: 'Datos, BI y Machine Learning',
       pillarRightItems: ['Python, SQL, Power BI y DAX', 'ETL, automatización y calidad de datos', 'Modelado predictivo y estadística'],
       pillarResultLabel: 'Impacto práctico',

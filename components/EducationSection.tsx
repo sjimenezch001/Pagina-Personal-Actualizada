@@ -34,6 +34,13 @@ const EducationSection: React.FC = () => {
               {t.education.degreeTitle}
             </h3>
             <p className="text-sm text-bone-dim">{t.education.degreeMeta}</p>
+
+            <div className="mt-4 pt-4 border-t border-line">
+              <div className="text-sm font-semibold text-bone leading-snug mb-1">
+                {t.education.techDegreeTitle}
+              </div>
+              <p className="text-xs text-bone-dim">{t.education.techDegreeMeta}</p>
+            </div>
           </div>
 
           <div className="media-frame p-6">

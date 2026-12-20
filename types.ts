@@ -111,6 +111,8 @@ export interface Translation {
     title: string;
     degreeTitle: string;
     degreeMeta: string;
+    techDegreeTitle: string;
+    techDegreeMeta: string;
     certTitle: string;
     langTitle: string;
     languages: {
